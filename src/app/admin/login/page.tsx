@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Metadata } from "next";
 import { redirect } from "next/navigation";
 import Link from "next/link";
@@ -5,7 +6,10 @@ import Image from "next/image";
 import { ArrowLeft, ShieldCheck, Lock } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { LoginForm } from "@/components/admin/LoginForm";
+import { CurrentYear } from "@/components/shared/CurrentYear";
 import { siteConfig } from "@/config/site";
+
+export const instant = false;
 
 export const metadata: Metadata = {
   title: "Administrative Staff Portal | Purwanchal Secondary Boarding School Pathshala College",
@@ -63,7 +67,9 @@ export default async function AdminLoginPage() {
           </div>
 
           <div className="border-t border-line/70 pt-6">
-            <LoginForm />
+            <Suspense fallback={null}>
+              <LoginForm />
+            </Suspense>
           </div>
 
           <div className="border-t border-line/60 pt-4 text-center">
@@ -76,7 +82,7 @@ export default async function AdminLoginPage() {
 
         {/* Footer info */}
         <p className="text-center text-xs text-slate-400">
-          © {new Date().getFullYear()} {siteConfig.name}. Itahari-20, Sunsari, Nepal.
+          © <CurrentYear /> {siteConfig.name}. Itahari-20, Sunsari, Nepal.
         </p>
       </div>
     </div>

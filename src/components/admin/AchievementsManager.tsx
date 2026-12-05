@@ -42,7 +42,7 @@ export function AchievementsManager({
 
   const [formTitle, setFormTitle] = React.useState("");
   const [formCategory, setFormCategory] = React.useState("Academic");
-  const [formYear, setFormYear] = React.useState(String(new Date().getFullYear()));
+  const [formYear, setFormYear] = React.useState("2026");
   const [formDescription, setFormDescription] = React.useState("");
   const [formImageUrl, setFormImageUrl] = React.useState("");
   const [formSortOrder, setFormSortOrder] = React.useState("0");
