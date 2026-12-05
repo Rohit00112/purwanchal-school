@@ -56,7 +56,7 @@ export function GalleryPreview() {
         <SectionHeading
           badge="Campus Life in Pictures"
           title="Moments of Learning, Discovery & Community"
-          description="A glimpse into daily academic sessions, laboratory work, sports activities, and school grounds at Purwanchal Secondary Boarding School."
+          description="A glimpse into daily academic sessions, laboratory work, sports activities, and school grounds at Purwanchal Secondary Boarding School Pathshala College."
           action={
             <Link href="/gallery" className="btn btn-outline !text-sm">
               <Camera className="size-4" aria-hidden="true" />

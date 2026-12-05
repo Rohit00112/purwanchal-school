@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ChevronDown, Phone, MapPin, Clock, LockKeyhole } from "lucide-react";
+import { Menu, X, ChevronDown, Phone, MapPin, Clock, LockKeyhole, Compass } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/shared/Logo";
@@ -20,12 +20,22 @@ const NAV_ITEMS = [
     ],
   },
   {
-    label: "Academics",
-    href: "/academics",
+    label: "Courses",
+    href: "/courses",
     children: [
-      { label: "Academic divisions", href: "/academics", desc: "Nursery through Grade 12" },
-      { label: "Higher secondary (+2)", href: "/academics#plus-two", desc: "Management, Computer Science and Education" },
-      { label: "Academic calendar", href: "/academics#calendar", desc: "Terms and assessments" },
+      { label: "All courses (Nursery to BBA)", href: "/courses", desc: "Complete academic pathway" },
+      { label: "School divisions", href: "/courses#ecd", desc: "Nursery through Grade 10 (SEE)" },
+      {
+        label: "Higher secondary (+2 NEB)",
+        href: "/courses#plus-two",
+        desc: "Management, Science and Hotel Management",
+      },
+      {
+        label: "BBA (TU affiliated)",
+        href: "/courses#bba",
+        desc: "4-year Tribhuvan University undergraduate program",
+      },
+      { label: "Academic calendar", href: "/courses#calendar", desc: "Terms and assessments" },
     ],
   },
   { label: "Facilities", href: "/facilities" },
@@ -116,14 +126,19 @@ export function Header() {
     setMobileOpen(true);
   };
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const isActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    if (href === "/courses") {
+      return pathname.startsWith("/courses") || pathname.startsWith("/academics");
+    }
+    return pathname.startsWith(href);
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full">
       <div className="hidden bg-brand-950 text-white/80 lg:block">
-        <div className="shell flex min-h-11 items-center justify-between text-xs">
-          <div className="flex items-center gap-5">
+        <div className="mx-auto flex min-h-11 w-full max-w-[94rem] items-center justify-between gap-4 px-4 text-xs sm:px-6 xl:px-8">
+          <div className="flex flex-wrap items-center gap-5">
             <span className="inline-flex min-h-11 items-center gap-1.5">
               <MapPin aria-hidden="true" className="size-3.5 text-sun-300" />
               {siteConfig.address}
@@ -137,7 +152,7 @@ export function Header() {
               {siteConfig.officeHours.days}, {siteConfig.officeHours.start} to {siteConfig.officeHours.end}
             </span>
           </div>
-          <div className="flex items-center gap-5">
+          <div className="flex shrink-0 items-center gap-5">
             <Link href="/admissions" className="inline-flex min-h-11 items-center font-semibold text-sun-300 hover:underline">
               Admissions and enquiries
             </Link>
@@ -155,10 +170,13 @@ export function Header() {
           scrolled ? "border-b border-line bg-white/95 backdrop-blur-md shadow-xs" : "border-b border-transparent bg-white"
         )}
       >
-        <div className="shell flex h-[72px] items-center justify-between gap-4">
-          <Logo />
+        <div className="mx-auto flex min-h-[72px] w-full max-w-[94rem] items-center justify-between gap-3 px-4 py-1.5 sm:px-6 xl:px-8">
+          <Logo size="sm" className="shrink-0 max-w-[235px] 2xl:max-w-none" />
 
-          <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main navigation">
+          <nav
+            className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex 2xl:gap-1"
+            aria-label="Main navigation"
+          >
             {NAV_ITEMS.map((item) => {
               const active = isActive(item.href);
               if ("children" in item && item.children) {
@@ -166,7 +184,7 @@ export function Header() {
                 return (
                   <div
                     key={item.label}
-                    className="relative"
+                    className="relative shrink-0"
                     onMouseEnter={() => setOpenDropdown(item.label)}
                     onMouseLeave={() => setOpenDropdown(null)}
                     onFocus={() => setOpenDropdown(item.label)}
@@ -181,7 +199,7 @@ export function Header() {
                       aria-haspopup="true"
                       aria-controls={panelId}
                       className={cn(
-                        "inline-flex h-11 items-center gap-1.5 px-3 text-[0.82rem] font-semibold transition-colors",
+                        "inline-flex h-11 items-center gap-1 whitespace-nowrap px-2 2xl:px-2.5 text-[0.78rem] 2xl:text-[0.82rem] font-semibold transition-colors",
                         active ? "text-brand-700 font-bold border-b-2 border-brand-700" : "text-slate-700 hover:text-brand-700"
                       )}
                     >
@@ -195,7 +213,7 @@ export function Header() {
                     <div
                       id={panelId}
                       className={cn(
-                        "absolute left-0 top-full w-[19rem] pt-2 transition-all duration-200 ease-out z-50",
+                        "absolute left-0 top-full w-[20rem] pt-2 transition-all duration-200 ease-out z-50",
                         openDropdown === item.label
                           ? "opacity-100 translate-y-0 pointer-events-auto"
                           : "opacity-0 -translate-y-1 pointer-events-none"
@@ -226,7 +244,7 @@ export function Header() {
                   key={item.label}
                   href={item.href}
                   className={cn(
-                    "inline-flex h-11 items-center px-3 text-[0.82rem] font-semibold transition-colors",
+                    "inline-flex h-11 shrink-0 items-center whitespace-nowrap px-2 2xl:px-2.5 text-[0.78rem] 2xl:text-[0.82rem] font-semibold transition-colors",
                     active ? "text-brand-700 font-bold border-b-2 border-brand-700" : "text-slate-700 hover:text-brand-700"
                   )}
                 >
@@ -236,10 +254,22 @@ export function Header() {
             })}
           </nav>
 
-          <div className="flex items-center gap-3">
-            <Link 
-              href="/admissions" 
-              className="btn btn-primary hidden xl:inline-flex !min-h-11 !px-5 !text-xs !font-bold shadow-xs hover:bg-brand-800"
+          <div className="flex shrink-0 items-center gap-2">
+            <Link
+              href="/virtual-tour"
+              className={cn(
+                "hidden xl:inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 2xl:px-3.5 text-xs font-bold transition-all",
+                pathname.startsWith("/virtual-tour")
+                  ? "border-sun-500 bg-sun-300 text-brand-950 shadow-xs"
+                  : "border-sun-400 bg-sun-100 text-brand-950 hover:bg-sun-200"
+              )}
+            >
+              <Compass className="size-3.5 shrink-0 text-brand-800" aria-hidden="true" />
+              <span>Virtual Tour</span>
+            </Link>
+            <Link
+              href="/admissions"
+              className="btn btn-primary hidden xl:inline-flex whitespace-nowrap !min-h-10 !px-3.5 2xl:!px-5 !text-xs !font-bold shadow-xs hover:bg-brand-800"
             >
               Apply for Admission
             </Link>
@@ -317,9 +347,19 @@ export function Header() {
             </nav>
 
             <div className="mt-8 space-y-3">
-              <Link href="/admissions" onClick={() => setMobileOpen(false)} className="btn btn-sun w-full">
-                Admission enquiry form
-              </Link>
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                <Link
+                  href="/virtual-tour"
+                  onClick={() => setMobileOpen(false)}
+                  className="btn border border-sun-400 bg-sun-100 text-brand-950 hover:bg-sun-200 w-full"
+                >
+                  <Compass className="size-4 text-brand-800" aria-hidden="true" />
+                  <span>Virtual Tour</span>
+                </Link>
+                <Link href="/admissions" onClick={() => setMobileOpen(false)} className="btn btn-primary w-full">
+                  Apply for Admission
+                </Link>
+              </div>
               <div className="rounded-lg bg-brand-950 p-4 text-sm text-white/80">
                 <p className="flex items-center gap-2 font-semibold text-white">
                   <Phone aria-hidden="true" className="size-4 text-sun-300" /> {siteConfig.phone}

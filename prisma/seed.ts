@@ -1,4 +1,4 @@
-import { PrismaClient, UserRole, PublicationStatus, InquiryStatus, MessageStatus } from "@prisma/client";
+import { PrismaClient, UserRole, PublicationStatus, InquiryStatus, MessageStatus, EmploymentType, VacancyStatus } from "@prisma/client";
 import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
@@ -54,7 +54,7 @@ async function main() {
       title: "Admissions Open for Academic Session 2081/2082 (Nursery to Grade 11)",
       slug: "admissions-open-academic-session-2081-2082",
       excerpt: "Application forms for the upcoming academic session are now available at the administrative office and through our online portal. Diagnostic evaluations occur weekly.",
-      content: `Purwanchal Secondary Boarding School announces that enrollment applications for the new academic session 2081/2082 are officially open for Nursery through Grade 9, as well as Grade 11 Higher Secondary streams (+2 in Management, Computer Science, and Education).
+      content: `Purwanchal Secondary Boarding School Pathshala College announces that enrollment applications for the new academic session 2081/2082 are officially open for Nursery through Grade 9, Grade 11 Higher Secondary streams (+2 in Management, Science, and Hotel Management), and Tribhuvan University BBA.
 
 Interested parents and guardians are cordially invited to visit our administrative front desk in Tarahara, Itahari-20, between 9:00 AM and 4:30 PM (Sunday to Friday) to obtain the school prospectus, registration kit, and schedule placement assessments.
 
@@ -115,16 +115,21 @@ Please coordinate with your respective route drivers. Contact the transport supe
   }
   console.log(`✅ Seeded ${articlesData.length} published news articles`);
 
-  // 4. Events
+  // 4. Events (Upcoming & Recent/Completed)
   const eventsData = [
     {
       title: "Annual Sports Week & Track and Field Meet",
       slug: "annual-sports-week-track-field-meet-2081",
+      category: "Sports",
       description: "Inter-house tournaments in football, volleyball, badminton, athletics, and traditional school games.",
       content: `The Purwanchal Annual Sports Week will be conducted on the main school grounds. Events include track sprints, relay races, high jump, long jump, volleyball, football, and tug-of-war. Medals and house trophies will be awarded at the closing ceremony.`,
+      recapSummary: null,
+      highlights: null,
       location: "School Main Sports Ground",
       startDate: new Date(Date.now() + 15 * 24 * 60 * 60 * 1000),
       endDate: new Date(Date.now() + 20 * 24 * 60 * 60 * 1000),
+      isCompleted: false,
+      isRecentHighlight: false,
       authorId: adminUser.id,
       status: PublicationStatus.PUBLISHED,
       isFeatured: true,
@@ -132,11 +137,16 @@ Please coordinate with your respective route drivers. Contact the transport supe
     {
       title: "New Academic Session Orientation Day",
       slug: "new-session-orientation-day-2081",
+      category: "Academic",
       description: "Comprehensive orientation for newly enrolled students and guardians covering academic policies and campus facilities.",
       content: `Welcoming new students and guardians to the Purwanchal family. The program introduces subject teachers, code of conduct, textbook requirements, and daily routine.`,
+      recapSummary: null,
+      highlights: null,
       location: "School Assembly Hall",
       startDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
       endDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
+      isCompleted: false,
+      isRecentHighlight: false,
       authorId: adminUser.id,
       status: PublicationStatus.PUBLISHED,
       isFeatured: true,
@@ -144,11 +154,51 @@ Please coordinate with your respective route drivers. Contact the transport supe
     {
       title: "Inter-House Science, Computing & Mathematics Exhibition",
       slug: "inter-house-science-computing-exhibition",
+      category: "Academic",
       description: "Student-crafted science experiments, working electronic models, and computing software presentations.",
       content: `Students from Grades 6 through 12 demonstrate practical scientific models, eco-friendly energy solutions, computer programs, and mathematical puzzles. Open to all visiting parents and alumni.`,
+      recapSummary: null,
+      highlights: null,
       location: "Science Laboratories & Computer Lab",
       startDate: new Date(Date.now() + 45 * 24 * 60 * 60 * 1000),
       endDate: new Date(Date.now() + 46 * 24 * 60 * 60 * 1000),
+      isCompleted: false,
+      isRecentHighlight: false,
+      authorId: adminUser.id,
+      status: PublicationStatus.PUBLISHED,
+      isFeatured: false,
+    },
+    {
+      title: "30th Annual Day & Cultural Celebration",
+      slug: "30th-annual-day-cultural-celebration",
+      category: "Cultural",
+      description: "Annual cultural program celebrating student achievements, academic excellence awards, and traditional performances.",
+      content: `Parents, guardians, and community leaders gathered at the campus courtyard for the 30th Annual Day ceremony featuring student performances, academic merit distribution, and cultural showcases.`,
+      recapSummary: "Over 650 parents and guardians attended the program. Merit awards were presented to top scorers across Nursery through Grade 12.",
+      highlights: "Merit scholarship distribution for SEE and +2 toppers\nTraditional folk dance and drama by Secondary Wing\nParent-faculty interaction and student art showcase",
+      imageUrl: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80",
+      location: "Main School Courtyard, Tarahara",
+      startDate: new Date(Date.now() - 25 * 24 * 60 * 60 * 1000),
+      endDate: new Date(Date.now() - 25 * 24 * 60 * 60 * 1000),
+      isCompleted: true,
+      isRecentHighlight: true,
+      authorId: adminUser.id,
+      status: PublicationStatus.PUBLISHED,
+      isFeatured: true,
+    },
+    {
+      title: "Saraswati Puja & Akshararambha Ceremony",
+      slug: "saraswati-puja-akshararambha-ceremony",
+      category: "Ceremony",
+      description: "Morning prayers, worship of Goddess Saraswati, and enrollment initiation ceremony for early childhood learners.",
+      content: `Students and teachers participated in the morning Saraswati Puja followed by Akshararambha for newly admitted ECD and Nursery children.`,
+      recapSummary: "Conducted peacefully on campus with participation from students, faculty, and families of new ECD entrants.",
+      highlights: "Morning prayer and Saraswati Vandana\nAkshararambha initiation for new Nursery students\nPrasad distribution across all classrooms",
+      location: "School Prayer Hall & Campus Courtyard",
+      startDate: new Date(Date.now() - 12 * 24 * 60 * 60 * 1000),
+      endDate: new Date(Date.now() - 12 * 24 * 60 * 60 * 1000),
+      isCompleted: true,
+      isRecentHighlight: true,
       authorId: adminUser.id,
       status: PublicationStatus.PUBLISHED,
       isFeatured: false,
@@ -156,13 +206,33 @@ Please coordinate with your respective route drivers. Contact the transport supe
   ];
 
   for (const ev of eventsData) {
-    await prisma.event.upsert({
+    const upsertedEvent = await prisma.event.upsert({
       where: { slug: ev.slug },
       update: ev,
       create: ev,
     });
+
+    if (ev.slug === "30th-annual-day-cultural-celebration") {
+      await prisma.eventPhoto.deleteMany({ where: { eventId: upsertedEvent.id } });
+      await prisma.eventPhoto.createMany({
+        data: [
+          {
+            eventId: upsertedEvent.id,
+            imageUrl: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80",
+            caption: "Cultural stage performance during the 30th Annual Day",
+            sortOrder: 1,
+          },
+          {
+            eventId: upsertedEvent.id,
+            imageUrl: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80",
+            caption: "Academic excellence award distribution ceremony",
+            sortOrder: 2,
+          },
+        ],
+      });
+    }
   }
-  console.log(`✅ Seeded ${eventsData.length} school events`);
+  console.log(`✅ Seeded ${eventsData.length} school events (upcoming & recent)`);
 
   // 5. Admission Inquiries
   const sampleInquiries = [
@@ -194,9 +264,9 @@ Please coordinate with your respective route drivers. Contact the transport supe
       contactNumber: "9812345678",
       email: "ramesh.shrestha@gmail.com",
       currentSchool: "Shree Secondary School, Tarahara",
-      applyingGrade: "Grade 11 (Computer Science)",
+      applyingGrade: "Grade 11 (Science)",
       academicYear: "2081/2082",
-      message: "Interested in the NEB +2 Computer Science stream. Please share the fee schedule and scholarship criteria for GPA 3.6+ students.",
+      message: "Interested in the NEB +2 Science stream. Please share the fee schedule and scholarship criteria for GPA 3.6+ students.",
       status: InquiryStatus.NEW,
     },
     {
@@ -256,10 +326,10 @@ Please coordinate with your respective route drivers. Contact the transport supe
   await prisma.schoolProfile.deleteMany({});
   await prisma.schoolProfile.create({
     data: {
-      name: "Purwanchal Secondary Boarding School",
+      name: "Purwanchal Secondary Boarding School Pathshala College",
       nameNepali: "पूर्वाञ्चल माध्यमिक आवासीय विद्यालय",
       tagline: "Building Knowledge. Inspiring Futures with Discipline & Character.",
-      description: "Established in 1994 AD (2051 BS) in Itahari-20, Tarahara, Sunsari. Providing disciplined, high-standard education from Nursery to Grade 12 (+2 Management, Computer Science, and Education).",
+      description: "Established in 1994 AD (2051 BS) in Itahari-20, Tarahara, Sunsari. Providing disciplined, high-standard education from Nursery to Grade 12 (+2 Management, Science, and Hotel Management) and BBA (TU).",
       address: "Itahari-20, Tarahara, Sunsari, Koshi Province, Nepal",
       phone: "+977-25-475403",
       email: "info@purwanchalschool.edu.np",
@@ -344,6 +414,140 @@ Please coordinate with your respective route drivers. Contact the transport supe
     await prisma.galleryMedia.create({ data: media });
   }
   console.log(`✅ Seeded ${sampleGalleryMedia.length} gallery media items`);
+
+  // 9. Exam Results
+  const resultsData = [
+    {
+      title: "Second Terminal Examination Result 2081 (Nursery to Grade 10)",
+      slug: "second-terminal-exam-result-2081-nursery-to-10",
+      examType: "Second Terminal",
+      academicYear: "2081/2082",
+      gradeLevel: "Nursery to Grade 10",
+      stream: null,
+      summary: "Published ledger and class-wise grade summaries for the Second Terminal Examination. Guardians can collect printed report cards from the class teacher during PTM hours.",
+      resultFileUrl: null,
+      resultFileType: null,
+      resultFileName: null,
+      publishedDate: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000),
+      publishedAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000),
+      status: PublicationStatus.PUBLISHED,
+      isFeatured: true,
+      authorId: adminUser.id,
+    },
+    {
+      title: "SEE Pre-Board Mock Examination Result 2081 (Grade 10)",
+      slug: "see-pre-board-mock-result-2081-grade-10",
+      examType: "Pre-Board",
+      academicYear: "2081/2082",
+      gradeLevel: "Grade 10 (SEE)",
+      stream: null,
+      summary: "Grade 10 Pre-Board mock assessment results along with subject-wise remedial schedule for candidates preparing for the National SEE examination.",
+      resultFileUrl: null,
+      resultFileType: null,
+      resultFileName: null,
+      publishedDate: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000),
+      publishedAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000),
+      status: PublicationStatus.PUBLISHED,
+      isFeatured: false,
+      authorId: adminUser.id,
+    },
+    {
+      title: "First Terminal Internal Evaluation 2081 (Grade 11 & 12)",
+      slug: "first-terminal-evaluation-2081-plus-two",
+      examType: "First Terminal",
+      academicYear: "2081/2082",
+      gradeLevel: "Grade 11 & 12 (+2)",
+      stream: "Management, Science & Hotel Management",
+      summary: "Internal assessment result summary for +2 students across Management, Science, and Hotel Management streams.",
+      resultFileUrl: null,
+      resultFileType: null,
+      resultFileName: null,
+      publishedDate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000),
+      publishedAt: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000),
+      status: PublicationStatus.PUBLISHED,
+      isFeatured: false,
+      authorId: adminUser.id,
+    },
+  ];
+
+  for (const resItem of resultsData) {
+    await prisma.examResult.upsert({
+      where: { slug: resItem.slug },
+      update: resItem,
+      create: resItem,
+    });
+  }
+  console.log(`✅ Seeded ${resultsData.length} exam results`);
+
+  // 10. Career Vacancies
+  const vacanciesData = [
+    {
+      title: "Secondary Level Mathematics Teacher",
+      slug: "secondary-level-mathematics-teacher",
+      department: "Science & Mathematics",
+      employmentType: EmploymentType.FULL_TIME,
+      openings: 1,
+      qualification: "B.Sc. / M.Sc. or B.Ed. / M.Ed. in Mathematics with valid teaching license",
+      experience: "Minimum 2 years teaching experience in Grade 9 and 10 (SEE level)",
+      salaryRange: "Attractive salary as per school scale and experience",
+      description: "Full-time mathematics educator responsible for Grade 9 and 10 Compulsory and Optional Mathematics, regular assessment preparation, and academic mentorship.",
+      applicationInstructions: "Submit your updated CV, cover letter, and copies of academic transcripts to the school administrative desk in Tarahara or email info@purwanchalschool.edu.np before the deadline.",
+      contactEmail: "info@purwanchalschool.edu.np",
+      contactPhone: "+977-25-475403",
+      publishedDate: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
+      deadline: new Date(Date.now() + 20 * 24 * 60 * 60 * 1000),
+      status: VacancyStatus.OPEN,
+      isFeatured: true,
+      authorId: adminUser.id,
+    },
+    {
+      title: "Primary Wing Grade Teacher (English & Social Studies)",
+      slug: "primary-wing-grade-teacher-english-social",
+      department: "Primary Wing (Grades 1 to 5)",
+      employmentType: EmploymentType.FULL_TIME,
+      openings: 2,
+      qualification: "Bachelor's degree in Education or English with strong classroom communication skills",
+      experience: "1+ year primary classroom experience preferred; fresh qualified graduates may apply",
+      salaryRange: "Competitive institutional remuneration",
+      description: "Seeking dedicated primary educators who foster joyful foundational literacy, neat handwriting, and holistic student care.",
+      applicationInstructions: "Drop your application package in person at the school reception (Sunday to Friday, 9:00 AM to 4:00 PM) or send via email.",
+      contactEmail: "info@purwanchalschool.edu.np",
+      contactPhone: "+977-25-475403",
+      publishedDate: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
+      deadline: new Date(Date.now() + 15 * 24 * 60 * 60 * 1000),
+      status: VacancyStatus.OPEN,
+      isFeatured: false,
+      authorId: adminUser.id,
+    },
+    {
+      title: "Computer Laboratory Assistant",
+      slug: "computer-laboratory-assistant",
+      department: "Information Technology",
+      employmentType: EmploymentType.FULL_TIME,
+      openings: 1,
+      qualification: "+2 in Computer Science, Diploma in IT, or equivalent hardware/networking training",
+      experience: "1 year experience maintaining school computer labs",
+      salaryRange: "As per school norms",
+      description: "Support practical ICT sessions, workstation maintenance, and local network readiness across junior and senior computer labs.",
+      applicationInstructions: "Position closed after candidate selection.",
+      contactEmail: "info@purwanchalschool.edu.np",
+      contactPhone: "+977-25-475403",
+      publishedDate: new Date(Date.now() - 45 * 24 * 60 * 60 * 1000),
+      deadline: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000),
+      status: VacancyStatus.CLOSED,
+      isFeatured: false,
+      authorId: adminUser.id,
+    },
+  ];
+
+  for (const vac of vacanciesData) {
+    await prisma.vacancy.upsert({
+      where: { slug: vac.slug },
+      update: vac,
+      create: vac,
+    });
+  }
+  console.log(`✅ Seeded ${vacanciesData.length} career vacancies`);
 
   console.log("✨ Seeding completed successfully!");
 }

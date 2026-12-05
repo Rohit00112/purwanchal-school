@@ -15,7 +15,7 @@ const milestones = [
   {
     year: "2015 AD",
     title: "Higher Secondary (+2) Affiliation",
-    desc: "Accredited by the National Examination Board (NEB) to offer Higher Secondary programs (+2) with specialized tracks in Management, Computer Science, and Education."
+    desc: "Accredited by the National Examination Board (NEB) to offer Higher Secondary programs (+2) with specialized tracks in Management, Science, and Hotel Management."
   },
   {
     year: "Present Day",
@@ -31,7 +31,7 @@ export function SchoolHistory() {
         <SectionHeading
           badge="Our Journey"
           title="Thirty Years of Educational Dedication in Koshi Province"
-          description="From our founding in 1994 to our present status as a comprehensive institution from Nursery through Grade 12, Purwanchal Secondary Boarding School has remained committed to student-first learning."
+          description="From our founding in 1994 to our present status as a comprehensive institution from Nursery through Grade 12, Purwanchal Secondary Boarding School Pathshala College has remained committed to student-first learning."
         />
 
         {/* Timeline Stream */}
@@ -97,7 +97,7 @@ export function SchoolHistory() {
           </div>
           <div className="rounded-xl border border-line bg-white p-6 text-center">
             <p className="font-serif text-3xl sm:text-4xl font-extrabold text-brand-700">3 Streams</p>
-            <p className="mt-1 text-xs font-bold uppercase tracking-wider text-ink-faint">+2 Management, CS &amp; Education</p>
+            <p className="mt-1 text-xs font-bold uppercase tracking-wider text-ink-faint">+2 Management, Science &amp; Hotel Management</p>
           </div>
         </div>
       </div>

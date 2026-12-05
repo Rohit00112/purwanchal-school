@@ -13,7 +13,7 @@ export const instant = false;
 
 export const metadata: Metadata = generatePageMeta({
   title: "School Events & Calendar",
-  description: "Published school events and the academic calendar at Purwanchal Secondary Boarding School, Itahari-20, Tarahara.",
+  description: "Published school events and the academic calendar at Purwanchal Secondary Boarding School Pathshala College, Itahari-20, Tarahara.",
 });
 
 export default async function EventsPage() {
@@ -63,7 +63,7 @@ export default async function EventsPage() {
               Upcoming dates will appear here when the school publishes them. The term outline is on the academic calendar page.
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-3">
-              <Link href="/academics#calendar" className="btn btn-primary">Academic calendar</Link>
+              <Link href="/courses#calendar" className="btn btn-primary">Academic calendar</Link>
               <Link href="/contact" className="btn btn-outline">Contact details</Link>
             </div>
           </div>

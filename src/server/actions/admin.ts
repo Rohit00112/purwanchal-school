@@ -1,10 +1,32 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { auth } from "@/lib/auth";
+import { auth, signOut } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { InquiryStatus, MessageStatus, PublicationStatus } from "@prisma/client";
+import {
+  EmploymentType,
+  InquiryStatus,
+  MessageStatus,
+  Prisma,
+  PublicationStatus,
+  VacancyStatus,
+} from "@prisma/client";
 import slugify from "slugify";
+import {
+  createEventRecord,
+  deleteEventRecord,
+  updateEventRecord,
+} from "@/server/services/events";
+import {
+  createExamResultRecord,
+  deleteExamResultRecord,
+  updateExamResultRecord,
+} from "@/server/services/results";
+import {
+  createVacancyRecord,
+  deleteVacancyRecord,
+  updateVacancyRecord,
+} from "@/server/services/vacancies";
 
 // ─── Authentication Guard ───────────────────────────────────────────────────
 
@@ -14,6 +36,10 @@ async function requireAdmin() {
     throw new Error("Unauthorized: Please sign in to the administrative portal.");
   }
   return session.user;
+}
+
+export async function signOutAdmin() {
+  await signOut({ redirectTo: "/admin/login" });
 }
 
 // ─── Admission Inquiries Actions ────────────────────────────────────────────
@@ -152,12 +178,16 @@ export async function updateNewsArticle(id: string, data: Partial<NewsFormData>)
     throw new Error("News article not found.");
   }
 
-  const updateData: any = {};
+  const updateData: Prisma.NewsArticleUpdateInput = {};
   if (data.title !== undefined) updateData.title = data.title.trim();
   if (data.excerpt !== undefined) updateData.excerpt = data.excerpt?.trim() || null;
   if (data.content !== undefined) updateData.content = data.content.trim();
   if (data.imageUrl !== undefined) updateData.imageUrl = data.imageUrl?.trim() || null;
-  if (data.categoryId !== undefined) updateData.categoryId = data.categoryId || null;
+  if (data.categoryId !== undefined) {
+    updateData.category = data.categoryId
+      ? { connect: { id: data.categoryId } }
+      : { disconnect: true };
+  }
   if (data.isFeatured !== undefined) updateData.isFeatured = !!data.isFeatured;
   if (data.status !== undefined) {
     updateData.status = data.status;
@@ -195,45 +225,57 @@ export async function deleteNewsArticle(id: string) {
 
 // ─── Events & Calendar Actions ──────────────────────────────────────────────
 
+export interface EventPhotoFormData {
+  imageUrl: string;
+  caption?: string;
+  sortOrder?: number;
+}
+
 export interface EventFormData {
   title: string;
+  category?: string;
   description?: string;
   content?: string;
+  recapSummary?: string;
+  highlights?: string;
   location?: string;
   startDate: string; // ISO date string
   endDate?: string;
   imageUrl?: string;
+  isCompleted?: boolean;
+  isRecentHighlight?: boolean;
   status: PublicationStatus;
   isFeatured?: boolean;
+  photos?: EventPhotoFormData[];
 }
 
 export async function createEvent(data: EventFormData) {
   const user = await requireAdmin();
 
-  const baseSlug = slugify(data.title, { lower: true, strict: true }) || "event";
-  let slug = baseSlug;
-  let counter = 1;
-
-  while (await db.event.findUnique({ where: { slug } })) {
-    slug = `${baseSlug}-${counter}`;
-    counter++;
-  }
-
-  const created = await db.event.create({
-    data: {
-      title: data.title.trim(),
-      slug,
-      description: data.description?.trim() || null,
-      content: data.content?.trim() || null,
-      location: data.location?.trim() || null,
-      startDate: new Date(data.startDate),
-      endDate: data.endDate ? new Date(data.endDate) : null,
-      imageUrl: data.imageUrl?.trim() || null,
+  const created = await createEventRecord(
+    {
+      title: data.title,
+      category: data.category || "General",
+      description: data.description,
+      content: data.content,
+      recapSummary: data.recapSummary,
+      highlights: data.highlights,
+      location: data.location,
+      startDate: data.startDate,
+      endDate: data.endDate,
+      imageUrl: data.imageUrl,
+      isCompleted: !!data.isCompleted,
+      isRecentHighlight: !!data.isRecentHighlight,
       status: data.status,
       isFeatured: !!data.isFeatured,
-      authorId: user.id,
+      photos: data.photos?.map((photo, index) => ({
+        imageUrl: photo.imageUrl,
+        caption: photo.caption || "",
+        sortOrder: photo.sortOrder ?? index,
+      })),
     },
-  });
+    user.id
+  );
 
   revalidatePath("/admin");
   revalidatePath("/admin/events");
@@ -250,25 +292,36 @@ export async function updateEvent(id: string, data: Partial<EventFormData>) {
     throw new Error("Event not found.");
   }
 
-  const updateData: any = {};
-  if (data.title !== undefined) updateData.title = data.title.trim();
-  if (data.description !== undefined) updateData.description = data.description?.trim() || null;
-  if (data.content !== undefined) updateData.content = data.content?.trim() || null;
-  if (data.location !== undefined) updateData.location = data.location?.trim() || null;
-  if (data.startDate !== undefined) updateData.startDate = new Date(data.startDate);
-  if (data.endDate !== undefined) updateData.endDate = data.endDate ? new Date(data.endDate) : null;
-  if (data.imageUrl !== undefined) updateData.imageUrl = data.imageUrl?.trim() || null;
-  if (data.status !== undefined) updateData.status = data.status;
-  if (data.isFeatured !== undefined) updateData.isFeatured = !!data.isFeatured;
-
-  const updated = await db.event.update({
-    where: { id },
-    data: updateData,
+  const updated = await updateEventRecord(id, {
+    ...(data.title !== undefined ? { title: data.title } : {}),
+    ...(data.category !== undefined ? { category: data.category } : {}),
+    ...(data.description !== undefined ? { description: data.description } : {}),
+    ...(data.content !== undefined ? { content: data.content } : {}),
+    ...(data.recapSummary !== undefined ? { recapSummary: data.recapSummary } : {}),
+    ...(data.highlights !== undefined ? { highlights: data.highlights } : {}),
+    ...(data.location !== undefined ? { location: data.location } : {}),
+    ...(data.startDate !== undefined ? { startDate: data.startDate } : {}),
+    ...(data.endDate !== undefined ? { endDate: data.endDate } : {}),
+    ...(data.imageUrl !== undefined ? { imageUrl: data.imageUrl } : {}),
+    ...(data.isCompleted !== undefined ? { isCompleted: data.isCompleted } : {}),
+    ...(data.isRecentHighlight !== undefined ? { isRecentHighlight: data.isRecentHighlight } : {}),
+    ...(data.status !== undefined ? { status: data.status } : {}),
+    ...(data.isFeatured !== undefined ? { isFeatured: data.isFeatured } : {}),
+    ...(data.photos !== undefined
+      ? {
+          photos: data.photos.map((photo, index) => ({
+            imageUrl: photo.imageUrl,
+            caption: photo.caption || "",
+            sortOrder: photo.sortOrder ?? index,
+          })),
+        }
+      : {}),
   });
 
   revalidatePath("/admin");
   revalidatePath("/admin/events");
   revalidatePath(`/events/${existing.slug}`);
+  revalidatePath(`/events/${updated.slug}`);
   revalidatePath("/events");
   revalidatePath("/");
   return { success: true, event: updated };
@@ -277,13 +330,152 @@ export async function updateEvent(id: string, data: Partial<EventFormData>) {
 export async function deleteEvent(id: string) {
   await requireAdmin();
 
-  await db.event.delete({
-    where: { id },
-  });
+  const deleted = await deleteEventRecord(id);
 
   revalidatePath("/admin");
   revalidatePath("/admin/events");
+  revalidatePath(`/events/${deleted.slug}`);
   revalidatePath("/events");
+  revalidatePath("/");
+  return { success: true };
+}
+
+// ─── Exam Results Actions ───────────────────────────────────────────────────
+
+export interface ExamResultFormData {
+  title: string;
+  examType: string;
+  academicYear: string;
+  gradeLevel: string;
+  stream?: string;
+  summary?: string;
+  resultFileUrl?: string;
+  resultFileType?: "pdf" | "image" | null;
+  resultFileName?: string;
+  publishedDate: string; // ISO date string
+  status: PublicationStatus;
+  isFeatured?: boolean;
+}
+
+export async function createExamResult(data: ExamResultFormData) {
+  const user = await requireAdmin();
+
+  const created = await createExamResultRecord(
+    {
+      title: data.title,
+      examType: data.examType || "Terminal Exam",
+      academicYear: data.academicYear,
+      gradeLevel: data.gradeLevel,
+      stream: data.stream,
+      summary: data.summary,
+      resultFileUrl: data.resultFileUrl,
+      resultFileType: data.resultFileType,
+      resultFileName: data.resultFileName,
+      publishedDate: data.publishedDate,
+      status: data.status,
+      isFeatured: !!data.isFeatured,
+    },
+    user.id
+  );
+
+  revalidatePath("/admin");
+  revalidatePath("/admin/results");
+  revalidatePath("/");
+  return { success: true, result: created };
+}
+
+export async function updateExamResult(id: string, data: Partial<ExamResultFormData>) {
+  await requireAdmin();
+
+  const updated = await updateExamResultRecord(id, data);
+
+  revalidatePath("/admin");
+  revalidatePath("/admin/results");
+  revalidatePath("/");
+  return { success: true, result: updated };
+}
+
+export async function deleteExamResult(id: string) {
+  await requireAdmin();
+
+  await deleteExamResultRecord(id);
+
+  revalidatePath("/admin");
+  revalidatePath("/admin/results");
+  revalidatePath("/");
+  return { success: true };
+}
+
+// ─── Career Vacancies Actions ───────────────────────────────────────────────
+
+export interface VacancyFormData {
+  title: string;
+  department: string;
+  employmentType: EmploymentType;
+  openings: number;
+  qualification: string;
+  experience?: string;
+  salaryRange?: string;
+  description: string;
+  applicationInstructions?: string;
+  contactEmail?: string;
+  contactPhone?: string;
+  attachmentUrl?: string;
+  publishedDate?: string;
+  deadline?: string;
+  status: VacancyStatus;
+  isFeatured?: boolean;
+}
+
+export async function createVacancy(data: VacancyFormData) {
+  const user = await requireAdmin();
+
+  const created = await createVacancyRecord(
+    {
+      title: data.title,
+      department: data.department,
+      employmentType: data.employmentType,
+      openings: data.openings,
+      qualification: data.qualification,
+      experience: data.experience,
+      salaryRange: data.salaryRange,
+      description: data.description,
+      applicationInstructions: data.applicationInstructions,
+      contactEmail: data.contactEmail,
+      contactPhone: data.contactPhone,
+      attachmentUrl: data.attachmentUrl,
+      publishedDate: data.publishedDate,
+      deadline: data.deadline,
+      status: data.status,
+      isFeatured: !!data.isFeatured,
+    },
+    user.id
+  );
+
+  revalidatePath("/admin");
+  revalidatePath("/admin/vacancies");
+  revalidatePath("/");
+  return { success: true, vacancy: created };
+}
+
+export async function updateVacancy(id: string, data: Partial<VacancyFormData>) {
+  await requireAdmin();
+
+  const updated = await updateVacancyRecord(id, data);
+
+  revalidatePath("/admin");
+  revalidatePath("/admin/vacancies");
+  revalidatePath("/");
+  return { success: true, vacancy: updated };
+}
+
+export async function deleteVacancy(id: string) {
+  await requireAdmin();
+
+  await deleteVacancyRecord(id);
+
+  revalidatePath("/admin");
+  revalidatePath("/admin/vacancies");
   revalidatePath("/");
   return { success: true };
 }

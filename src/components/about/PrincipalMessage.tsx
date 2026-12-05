@@ -21,7 +21,7 @@ export function PrincipalMessage() {
               <div className="relative aspect-[4/4.8] overflow-hidden rounded-2xl border-2 border-line bg-brand-900 shadow-xl">
                 <Image
                   src={images.heroStudents}
-                  alt="Students and educators at Purwanchal Secondary Boarding School"
+                  alt="Students and educators at Purwanchal Secondary Boarding School Pathshala College"
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover object-center"
@@ -30,7 +30,7 @@ export function PrincipalMessage() {
                 
                 <div className="absolute bottom-5 left-5 right-5 text-white">
                   <p className="font-serif text-lg font-bold text-sun-300">
-                    Purwanchal Secondary Boarding School
+                    Purwanchal Secondary Boarding School Pathshala College
                   </p>
                   <p className="text-xs text-white/80 mt-0.5">
                     School Leadership &amp; Academic Committee · Itahari-20, Tarahara
@@ -52,15 +52,15 @@ export function PrincipalMessage() {
 
             <div className="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-ink-soft">
               <p>
-                When Purwanchal Secondary Boarding School was founded in 1994, our goal was simple yet profound:
+                When Purwanchal Secondary Boarding School Pathshala College was founded in 1994, our goal was simple yet profound:
                 to establish an educational sanctuary in Tarahara where children from diverse backgrounds could
                 receive high-quality, English-medium schooling grounded in discipline and mutual respect.
               </p>
               <p>
                 Over thirty years, education has evolved rapidly with computing technology and changing global
                 competencies. We have met this challenge by equipping modern computer laboratories, expanding
-                hands-on science experiments, and introducing three specialized Higher Secondary (+2) streams
-                in Management, Computer Science, and Education.
+                hands-on science experiments, and introducing specialized Higher Secondary (+2) streams
+                in Management, Science, and Hotel Management, alongside Tribhuvan University BBA.
               </p>
               <p>
                 Yet, our core belief remains steadfast: academic success must always walk hand in hand with moral

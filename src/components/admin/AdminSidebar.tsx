@@ -3,21 +3,26 @@
 import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
-import { 
-  LayoutDashboard, 
-  UserCheck, 
-  Mail, 
-  Bell, 
-  Calendar, 
+import { usePathname, useRouter } from "next/navigation";
+import { signOut } from "next-auth/react";
+import { signOutAdmin } from "@/server/actions/admin";
+import {
+  LayoutDashboard,
+  UserCheck,
+  Mail,
+  Bell,
+  Calendar,
+  GraduationCap,
+  Briefcase,
   Image as ImageIcon,
   Settings,
-  ExternalLink, 
-  LogOut, 
-  Menu, 
+  ExternalLink,
+  LogOut,
+  Loader2,
+  Menu,
   X,
   ShieldCheck,
-  ChevronRight
+  ChevronRight,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -26,14 +31,22 @@ const NAV_MODULES = [
   { label: "Admissions & Inquiries", href: "/admin/inquiries", icon: UserCheck },
   { label: "Contact Inquiries", href: "/admin/contacts", icon: Mail },
   { label: "Notices & Circulars", href: "/admin/news", icon: Bell },
-  { label: "Calendar & Events", href: "/admin/events", icon: Calendar },
+  { label: "Events & Recent Activities", href: "/admin/events", icon: Calendar },
+  { label: "Exam Results", href: "/admin/results", icon: GraduationCap },
+  { label: "Career Vacancies", href: "/admin/vacancies", icon: Briefcase },
   { label: "Campus Gallery", href: "/admin/gallery", icon: ImageIcon },
   { label: "School Settings", href: "/admin/settings", icon: Settings },
 ];
 
-export function AdminSidebar({ user }: { user?: { name?: string | null; role?: string | null; email?: string | null } }) {
+export function AdminSidebar({
+  user,
+}: {
+  user?: { name?: string | null; role?: string | null; email?: string | null };
+}) {
   const pathname = usePathname();
+  const router = useRouter();
   const [mobileOpen, setMobileOpen] = React.useState(false);
+  const [isSigningOut, setIsSigningOut] = React.useState(false);
   const asideRef = React.useRef<HTMLElement>(null);
   const closeRef = React.useRef<HTMLButtonElement>(null);
   const lastFocused = React.useRef<HTMLElement | null>(null);
@@ -52,7 +65,9 @@ export function AdminSidebar({ user }: { user?: { name?: string | null; role?: s
       const root = asideRef.current;
       if (!root) return;
       const focusable = Array.from(
-        root.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        root.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
       ).filter((el) => el.getClientRects().length > 0);
       if (!focusable.length) return;
       const first = focusable[0];
@@ -82,6 +97,22 @@ export function AdminSidebar({ user }: { user?: { name?: string | null; role?: s
     } else {
       lastFocused.current = document.activeElement as HTMLElement;
       setMobileOpen(true);
+    }
+  };
+
+  const handleSignOut = async () => {
+    if (isSigningOut) return;
+    setIsSigningOut(true);
+    try {
+      await signOut({ redirectTo: "/admin/login" });
+    } catch {
+      try {
+        await signOutAdmin();
+      } catch {
+        router.replace("/admin/login");
+        router.refresh();
+        setIsSigningOut(false);
+      }
     }
   };
 
@@ -168,10 +199,18 @@ export function AdminSidebar({ user }: { user?: { name?: string | null; role?: s
                       )}
                     >
                       <div className="flex items-center gap-2.5">
-                        <Icon className={cn("size-4 shrink-0", isActive ? "text-sun-300" : "text-white/60")} aria-hidden="true" />
+                        <Icon
+                          className={cn("size-4 shrink-0", isActive ? "text-sun-300" : "text-white/60")}
+                          aria-hidden="true"
+                        />
                         <span>{item.label}</span>
                       </div>
-                      <ChevronRight className={cn("size-3 shrink-0 transition-transform", isActive ? "text-sun-300 translate-x-0.5" : "text-white/20")} />
+                      <ChevronRight
+                        className={cn(
+                          "size-3 shrink-0 transition-transform",
+                          isActive ? "text-sun-300 translate-x-0.5" : "text-white/20"
+                        )}
+                      />
                     </Link>
                   );
                 })}
@@ -202,7 +241,7 @@ export function AdminSidebar({ user }: { user?: { name?: string | null; role?: s
                 {user?.role || "Staff Admin"}
               </span>
             </div>
-            
+
             <Link
               href="/"
               target="_blank"
@@ -213,15 +252,19 @@ export function AdminSidebar({ user }: { user?: { name?: string | null; role?: s
             </Link>
           </div>
 
-          <form action="/api/auth/signout" method="POST">
-            <button
-              type="submit"
-              className="flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-xs font-semibold text-white/90 hover:bg-white/10 hover:text-white transition-colors"
-            >
+          <button
+            type="button"
+            onClick={handleSignOut}
+            disabled={isSigningOut}
+            className="flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/5 px-3 py-2 text-xs font-semibold text-white/90 hover:bg-white/10 hover:text-white disabled:opacity-60 transition-colors"
+          >
+            {isSigningOut ? (
+              <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
+            ) : (
               <LogOut className="size-3.5" aria-hidden="true" />
-              <span>Sign Out</span>
-            </button>
-          </form>
+            )}
+            <span>{isSigningOut ? "Signing Out..." : "Sign Out"}</span>
+          </button>
         </div>
       </aside>
 

@@ -1,4 +1,4 @@
-# Purwanchal Secondary Boarding School — Official Website
+# Purwanchal Secondary Boarding School Pathshala College — Official Website
 
 > **Location:** Itahari-20, Tarahara, Sunsari, Koshi Province, Nepal  
 > **Telephone:** +977-25-475403  
@@ -159,4 +159,4 @@ npm start
 ## 📄 License & Rights
 
 Registered Educational Institution, Itahari Sub-Metropolitan City, Ward No. 20, Tarahara, Sunsari, Koshi Province, Nepal.  
-All rights reserved © Purwanchal Secondary Boarding School.
+All rights reserved © Purwanchal Secondary Boarding School Pathshala College.

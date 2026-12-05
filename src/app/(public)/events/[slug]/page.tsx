@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const event = await getEvent(slug);
   return {
     title: event ? `${event.title} | Events Calendar` : "Event not found | Events Calendar",
-    description: event?.description || "School event from Purwanchal Secondary Boarding School.",
+    description: event?.description || "School event from Purwanchal Secondary Boarding School Pathshala College.",
   };
 }
 

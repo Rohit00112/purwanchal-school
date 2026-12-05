@@ -1,6 +1,24 @@
-import { UserRole, PublicationStatus, InquiryStatus, MessageStatus, StaffRole, ProgramLevel } from "@prisma/client";
+import {
+  UserRole,
+  PublicationStatus,
+  InquiryStatus,
+  MessageStatus,
+  StaffRole,
+  ProgramLevel,
+  EmploymentType,
+  VacancyStatus,
+} from "@prisma/client";
 
-export type { UserRole, PublicationStatus, InquiryStatus, MessageStatus, StaffRole, ProgramLevel };
+export type {
+  UserRole,
+  PublicationStatus,
+  InquiryStatus,
+  MessageStatus,
+  StaffRole,
+  ProgramLevel,
+  EmploymentType,
+  VacancyStatus,
+};
 
 export interface NavLink {
   label: string;
@@ -36,6 +54,9 @@ export interface DashboardStats {
   unreadMessages: number;
   publishedNews: number;
   upcomingEvents: number;
+  recentEvents: number;
+  publishedResults: number;
+  openVacancies: number;
   totalGalleryImages: number;
   totalStaff: number;
 }

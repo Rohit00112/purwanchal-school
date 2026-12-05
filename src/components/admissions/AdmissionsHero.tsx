@@ -5,7 +5,7 @@ export function AdmissionsHero() {
   return (
     <PageHero
       title={<>Your place in the <span className="font-editorial italic font-medium text-sun-300">Purwanchal</span> family starts here.</>}
-      description="Nursery to Grade 12, with +2 streams in Management, Computer Science and Education."
+      description="Nursery to Grade 12, with +2 streams in Management, Science and Hotel Management, plus BBA (TU)."
       image={images.mountains}
       crumbs={[{ label: "Admissions" }]}
     >

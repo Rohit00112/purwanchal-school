@@ -12,7 +12,7 @@ export const instant = false;
 
 export const metadata: Metadata = generatePageMeta({
   title: "News & School Notices",
-  description: "Circulars, examination routines and announcements from Purwanchal Secondary Boarding School, Itahari-20, Tarahara.",
+  description: "Circulars, examination routines and announcements from Purwanchal Secondary Boarding School Pathshala College, Itahari-20, Tarahara.",
 });
 
 interface Article {

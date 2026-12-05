@@ -9,7 +9,7 @@ import { generatePageMeta } from "@/lib/seo";
 export const metadata: Metadata = generatePageMeta({
   title: "Admissions | Entry Procedure, Eligibility & Online Inquiry",
   description:
-    "Apply for admission at Purwanchal Secondary Boarding School in Itahari-20, Tarahara. Grades Nursery through 10, and +2 Management, Computer Science, and Education. Complete our online inquiry form.",
+    "Apply for admission at Purwanchal Secondary Boarding School Pathshala College in Itahari-20, Tarahara. Grades Nursery through 10, +2 Management, Science, and Hotel Management, and BBA (TU). Complete our online inquiry form.",
 });
 
 export default function AdmissionsPage() {

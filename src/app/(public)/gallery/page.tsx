@@ -7,7 +7,7 @@ import { generatePageMeta } from "@/lib/seo";
 export const metadata: Metadata = generatePageMeta({
   title: "Photo & Media Gallery | Campus, Science Labs, Sports & Cultural Days",
   description:
-    "Explore photo memories from Purwanchal Secondary Boarding School in Tarahara, Sunsari. Practical laboratories, sports events, cultural programs, and classroom moments.",
+    "Explore photo memories from Purwanchal Secondary Boarding School Pathshala College in Tarahara, Sunsari. Practical laboratories, sports events, cultural programs, and classroom moments.",
 });
 
 export default function GalleryPage() {

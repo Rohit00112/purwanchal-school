@@ -19,7 +19,7 @@ export async function sendEmail({ to, subject, html }: EmailOptions) {
     const resend = new Resend(process.env.RESEND_API_KEY);
 
     const { data, error } = await resend.emails.send({
-      from: `Purwanchal School <${process.env.SCHOOL_EMAIL || "noreply@purwanchalsecondaryschool.com"}>`,
+      from: `Purwanchal Secondary Boarding School Pathshala College <${process.env.SCHOOL_EMAIL || "noreply@purwanchalsecondaryschool.com"}>`,
       to,
       subject,
       html,

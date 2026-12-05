@@ -19,8 +19,8 @@ export function Logo({
 }: LogoProps) {
   const resolvedVariant = variant || (light ? "light" : "dark");
   const sizeMap = {
-    sm: { img: 36, text: "text-sm", sub: "text-[10px]" },
-    md: { img: 46, text: "text-base sm:text-lg", sub: "text-[11px]" },
+    sm: { img: 36, text: "text-sm", sub: "text-[9.5px]" },
+    md: { img: 46, text: "text-base sm:text-lg", sub: "text-[10px]" },
     lg: { img: 60, text: "text-xl sm:text-2xl", sub: "text-xs" },
   };
 
@@ -39,7 +39,7 @@ export function Logo({
       >
         <Image
           src="/logo/logo-web.png"
-          alt="Purwanchal Secondary Boarding School Emblem"
+          alt="Purwanchal Secondary Boarding School Pathshala College Emblem"
           width={currentSize.img}
           height={currentSize.img}
           className="w-full h-full object-contain"
@@ -60,12 +60,12 @@ export function Logo({
           </span>
           <span
             className={cn(
-              "font-sans font-semibold tracking-wider uppercase mt-1 leading-tight",
+              "font-sans font-semibold tracking-wide uppercase mt-1 leading-tight",
               currentSize.sub,
               resolvedVariant === "light" ? "text-[#DFB251]" : "text-[#2E3191]"
             )}
           >
-            Secondary Boarding School
+            Secondary Boarding School Pathshala College
           </span>
           <span
             className={cn(

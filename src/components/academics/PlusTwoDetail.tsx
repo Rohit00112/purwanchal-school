@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BriefcaseBusiness, Laptop, GraduationCap } from "lucide-react";
+import { Atom, BriefcaseBusiness, UtensilsCrossed } from "lucide-react";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 
 const streams = [
@@ -7,19 +7,37 @@ const streams = [
     icon: BriefcaseBusiness,
     title: "Management",
     text: "Business, commerce and accounting foundations.",
-    subjects: ["Accountancy", "Economics", "Business Studies"],
+    subjects: [
+      "Compulsory English & Nepali",
+      "Accountancy",
+      "Economics",
+      "Business Studies",
+      "Business Mathematics & Marketing",
+    ],
   },
   {
-    icon: Laptop,
-    title: "Computer Science",
-    text: "Programming, systems and web technology.",
-    subjects: ["Computer Science", "Mathematics", "Physics / Business", "Economics"],
+    icon: Atom,
+    title: "Science",
+    text: "Physical and biological sciences for engineering, medical, and IT pathways.",
+    subjects: [
+      "Compulsory English & Nepali",
+      "Physics",
+      "Chemistry",
+      "Mathematics",
+      "Biology / Computer Science (Optional)",
+    ],
   },
   {
-    icon: GraduationCap,
-    title: "Education",
-    text: "Teaching methods, child development and classroom practice.",
-    subjects: ["Foundations of Education", "Child Development", "English / Nepali / Maths Education"],
+    icon: UtensilsCrossed,
+    title: "Hotel Management",
+    text: "Hospitality operations, culinary service, tourism, and management fundamentals.",
+    subjects: [
+      "Compulsory English & Nepali",
+      "Hotel Management (Front Office, F&B & Housekeeping)",
+      "Accountancy",
+      "Economics",
+      "Business Studies / Tourism & Hospitality",
+    ],
   },
 ];
 
@@ -29,7 +47,7 @@ export function PlusTwoDetail() {
       <div className="shell">
         <SectionHeading
           title={<>Find your direction with <span className="font-editorial italic font-medium text-brand-600">+2</span>.</>}
-          description="Three +2 streams: Management, Computer Science and Education."
+          description="Three NEB-affiliated +2 streams: Management, Science, and Hotel Management."
         />
 
         <div className="mt-12 grid gap-5 lg:grid-cols-3">
@@ -43,7 +61,7 @@ export function PlusTwoDetail() {
                 <p className="mt-1.5 text-sm leading-relaxed text-white/80">{text}</p>
               </div>
               <div className="flex flex-1 flex-col p-6">
-                <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-600">Key subjects</p>
+                <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-600">NEB Subjects</p>
                 <ul className="mt-3 space-y-2">
                   {subjects.map((subject) => (
                     <li key={subject} className="flex items-start gap-2 text-sm text-ink-soft">

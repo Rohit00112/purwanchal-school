@@ -8,7 +8,7 @@ import { generatePageMeta } from "@/lib/seo";
 export const metadata: Metadata = generatePageMeta({
   title: "Campus & Facilities | Science Labs, Computer Lab, Library & Sports",
   description:
-    "Explore the campus and learning infrastructure at Purwanchal Secondary Boarding School in Tarahara, Sunsari. Practical science labs, modern IT laboratory, sports grounds, and school transportation.",
+    "Explore the campus and learning infrastructure at Purwanchal Secondary Boarding School Pathshala College in Tarahara, Sunsari. Practical science labs, modern IT laboratory, sports grounds, and school transportation.",
 });
 
 export default function FacilitiesPage() {

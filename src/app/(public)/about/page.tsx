@@ -10,7 +10,7 @@ import { generatePageMeta } from "@/lib/seo";
 export const metadata: Metadata = generatePageMeta({
   title: "About Us | History, Vision & Leadership",
   description:
-    "Learn about Purwanchal Secondary Boarding School in Itahari-20, Tarahara. Established in 1994, our legacy spans three decades of dedicated academic excellence and moral leadership.",
+    "Learn about Purwanchal Secondary Boarding School Pathshala College in Itahari-20, Tarahara. Established in 1994, our legacy spans three decades of dedicated academic excellence and moral leadership.",
 });
 
 export default function AboutPage() {

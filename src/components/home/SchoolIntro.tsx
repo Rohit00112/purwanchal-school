@@ -13,8 +13,8 @@ const pillars = [
   },
   {
     icon: Laptop,
-    title: "+2 Higher Secondary Specialization",
-    description: "Affiliated with the National Examination Board (NEB) offering career-focused streams in Management, Computer Science, and Education."
+    title: "+2 (NEB) & BBA (TU) Pathways",
+    description: "NEB-affiliated +2 streams in Management, Science, and Hotel Management, along with Tribhuvan University BBA."
   },
   {
     icon: Users,
@@ -40,7 +40,7 @@ export function SchoolIntro() {
               <div className="relative aspect-[4/3.8] w-full overflow-hidden bg-slate-100">
                 <Image
                   src={images.heroClassroom}
-                  alt="Classroom learning environment at Purwanchal Secondary Boarding School"
+                  alt="Classroom learning environment at Purwanchal Secondary Boarding School Pathshala College"
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"
                   className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
@@ -68,7 +68,7 @@ export function SchoolIntro() {
             </h2>
 
             <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-600">
-              Purwanchal Secondary Boarding School is an established educational institution in Itahari-20,
+              Purwanchal Secondary Boarding School Pathshala College is an established educational institution in Itahari-20,
               Tarahara, Sunsari. Founded in 1994 AD, the school has spent three decades nurturing disciplined,
               capable, and values-driven young minds who excel academically and contribute meaningfully to society.
             </p>

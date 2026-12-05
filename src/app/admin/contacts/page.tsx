@@ -7,7 +7,7 @@ export const instant = false;
 
 export const metadata = {
   title: "Contact Messages | Administrative Portal",
-  description: "Manage contact messages and general inquiries for Purwanchal Secondary Boarding School.",
+  description: "Manage contact messages and general inquiries for Purwanchal Secondary Boarding School Pathshala College.",
 };
 
 export default async function AdminContactsPage() {

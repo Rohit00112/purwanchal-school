@@ -7,7 +7,7 @@ export const instant = false;
 
 export const metadata = {
   title: "Campus Gallery CMS | Administrative Portal",
-  description: "Manage campus photographs and event galleries for Purwanchal Secondary Boarding School.",
+  description: "Manage campus photographs and event galleries for Purwanchal Secondary Boarding School Pathshala College.",
 };
 
 export default async function AdminGalleryPage() {

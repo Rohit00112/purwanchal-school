@@ -24,8 +24,17 @@ const gradeOptions = [
   { group: "Lower secondary", options: ["Grade 6", "Grade 7", "Grade 8"] },
   { group: "Secondary", options: ["Grade 9", "Grade 10 (Transfer)"] },
   {
-    group: "Higher secondary (+2)",
-    options: ["Grade 11 (Management)", "Grade 11 (Computer Science)", "Grade 11 (Education)", "Grade 12 (Transfer)"],
+    group: "Higher secondary (+2 NEB)",
+    options: [
+      "Grade 11 (Management)",
+      "Grade 11 (Science)",
+      "Grade 11 (Hotel Management)",
+      "Grade 12 (Transfer)",
+    ],
+  },
+  {
+    group: "Undergraduate (TU)",
+    options: ["BBA (TU Affiliated)"],
   },
 ];
 

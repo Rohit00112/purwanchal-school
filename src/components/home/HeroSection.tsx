@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Phone, CheckCircle } from "lucide-react";
+import { ArrowRight, Phone, CheckCircle, Compass } from "lucide-react";
 import { images } from "@/config/images";
 import { siteConfig } from "@/config/site";
 import { Reveal, StaggerContainer, StaggerItem } from "@/components/shared/Reveal";
@@ -17,9 +17,9 @@ const credentials = [
     desc: "From Early Childhood to Higher Secondary"
   },
   {
-    title: "+2 Specialized Streams",
-    sub: "NEB Affiliated",
-    desc: "Management, Computer Science & Education"
+    title: "+2 & BBA (TU)",
+    sub: "NEB & TU Affiliated",
+    desc: "Management, Science, Hotel Management & BBA"
   },
   {
     title: "Tarahara, Itahari-20",
@@ -48,7 +48,7 @@ export function HeroSection() {
 
             {/* Clear Editorial Headline */}
             <h1 className="mt-4 font-serif text-3xl font-bold tracking-tight text-ink sm:text-5xl lg:text-[3.25rem] leading-[1.12]">
-              Purwanchal Secondary Boarding School
+              Purwanchal Secondary Boarding School Pathshala College
             </h1>
 
             <p className="mt-3 font-serif text-lg sm:text-xl text-brand-700 font-medium">
@@ -58,11 +58,11 @@ export function HeroSection() {
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
               For three decades, Purwanchal has provided children in Eastern Nepal with a disciplined,
               caring, and academically rigorous environment. Teaching Nursery through Grade 10 SEE preparation,
-              and Higher Secondary (+2) in Management, Computer Science, and Education.
+              Higher Secondary (+2) in Management, Science, and Hotel Management, and Tribhuvan University BBA.
             </p>
 
             {/* Direct Action Buttons with Micro-transitions */}
-            <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+            <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <Link
                 href="/admissions"
                 className="btn btn-primary group !px-6 !py-3.5 !text-sm !font-bold shadow-xs"
@@ -71,10 +71,17 @@ export function HeroSection() {
                 <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
               </Link>
               <Link
-                href="/academics"
-                className="btn btn-outline !px-6 !py-3.5 !text-sm !font-semibold"
+                href="/virtual-tour"
+                className="btn border border-sun-400 bg-sun-100 text-brand-950 hover:bg-sun-200 !px-5 !py-3.5 !text-sm !font-bold"
               >
-                Explore Academic Programs
+                <Compass className="size-4 shrink-0 text-brand-800" aria-hidden="true" />
+                Virtual Tour
+              </Link>
+              <Link
+                href="/courses"
+                className="btn btn-outline !px-5 !py-3.5 !text-sm !font-semibold"
+              >
+                Explore Courses
               </Link>
             </div>
 
@@ -100,7 +107,7 @@ export function HeroSection() {
               <div className="relative aspect-[4/3.2] w-full overflow-hidden bg-slate-100 sm:aspect-[4/3.4]">
                 <Image
                   src={images.campusWide}
-                  alt="Purwanchal Secondary Boarding School Campus in Tarahara, Itahari-20, Sunsari"
+                  alt="Purwanchal Secondary Boarding School Pathshala College Campus in Tarahara, Itahari-20, Sunsari"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 42vw"

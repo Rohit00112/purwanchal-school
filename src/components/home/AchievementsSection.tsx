@@ -44,7 +44,7 @@ export function AchievementsSection() {
         <SectionHeading
           badge="Institutional Record"
           title="Milestones Built on Three Decades of Dedication"
-          description="Purwanchal Secondary Boarding School measures its success through the enduring character, academic discipline, and real-world accomplishments of its students."
+          description="Purwanchal Secondary Boarding School Pathshala College measures its success through the enduring character, academic discipline, and real-world accomplishments of its students."
         />
 
         <StaggerContainer className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" staggerDelay={0.07}>

@@ -7,8 +7,9 @@ import { CurrentYear } from "@/components/shared/CurrentYear";
 
 const quickLinks = [
   { label: "About the school", href: "/about" },
-  { label: "Academic programmes", href: "/academics" },
+  { label: "Courses & programmes", href: "/courses" },
   { label: "Campus & facilities", href: "/facilities" },
+  { label: "Virtual tour", href: "/virtual-tour" },
   { label: "Admissions", href: "/admissions" },
   { label: "Notice board", href: "/news" },
   { label: "Events calendar", href: "/events" },
@@ -17,11 +18,12 @@ const quickLinks = [
 ];
 
 const levels = [
-  { label: "Pre-primary (Nursery to UKG)", href: "/academics#ecd" },
-  { label: "Primary (Grades 1 to 5)", href: "/academics#primary" },
-  { label: "Lower secondary (Grades 6 to 8)", href: "/academics#lower-secondary" },
-  { label: "Secondary / SEE (Grades 9 to 10)", href: "/academics#secondary" },
-  { label: "Higher secondary (+2)", href: "/academics#plus-two" },
+  { label: "Pre-primary (Nursery to UKG)", href: "/courses#ecd" },
+  { label: "Primary (Grades 1 to 5)", href: "/courses#primary" },
+  { label: "Lower secondary (Grades 6 to 8)", href: "/courses#lower-secondary" },
+  { label: "Secondary / SEE (Grades 9 to 10)", href: "/courses#secondary" },
+  { label: "Higher secondary (+2 NEB)", href: "/courses#plus-two" },
+  { label: "BBA (Tribhuvan University)", href: "/courses#bba" },
 ];
 
 const linkClass = "inline-flex min-h-11 items-center text-[0.82rem] text-white/80 hover:text-white hover:underline underline-offset-4";
@@ -57,8 +59,8 @@ export function Footer() {
         <div className="lg:col-span-4">
           <Logo light />
           <p className="mt-5 max-w-sm text-[0.82rem] leading-relaxed text-white/80">
-            Purwanchal Secondary Boarding School in Itahari-20, Tarahara, Sunsari. Teaching Nursery
-            through Grade 12, including three +2 streams, since 1994.
+            Purwanchal Secondary Boarding School Pathshala College in Itahari-20, Tarahara, Sunsari. Teaching Nursery
+            through Grade 12 (Management, Science, Hotel Management) and BBA (TU), since 1994.
           </p>
 
           <div className="mt-6 flex items-center gap-2">

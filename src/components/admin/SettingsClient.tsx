@@ -38,7 +38,7 @@ export function SettingsClient({
   currentUser?: { name?: string | null; email?: string | null; role?: string | null };
 }) {
   const [formData, setFormData] = React.useState<SchoolProfileFormData>({
-    name: initialProfile?.name || "Purwanchal Secondary Boarding School",
+    name: initialProfile?.name || "Purwanchal Secondary Boarding School Pathshala College",
     nameNepali: initialProfile?.nameNepali || "पूर्वाञ्चल माध्यमिक आवासीय विद्यालय",
     tagline: initialProfile?.tagline || "Building Knowledge. Inspiring Futures with Discipline & Character.",
     description: initialProfile?.description || "Providing disciplined, high-standard education from Nursery to Grade 12 in Itahari-20, Tarahara, Sunsari.",

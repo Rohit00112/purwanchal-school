@@ -50,7 +50,7 @@ export function WhyChooseUs() {
       <div className="shell">
         <SectionHeading
           badge="Educational Distinctives"
-          title="Why Families Trust Purwanchal Secondary Boarding School"
+          title="Why Families Trust Purwanchal Secondary Boarding School Pathshala College"
           description="We provide a balanced educational journey where academic excellence, moral integrity, and practical skills prepare students for the challenges of tomorrow."
         />
 

@@ -30,6 +30,8 @@ model User {
   auditLogs     AuditLog[]
   newsArticles  NewsArticle[]
   events        Event[]
+  examResults   ExamResult[]
+  vacancies     Vacancy[]
 
   @@index([email])
   @@index([role])
@@ -56,7 +58,7 @@ model AuditLog {
 
 model SchoolProfile {
   id                String   @id @default(cuid())
-  name              String   @default("Purwanchal Secondary Boarding School")
+  name              String   @default("Purwanchal Secondary Boarding School Pathshala College")
   nameNepali        String?
   tagline           String?
   description       String?
@@ -329,29 +331,52 @@ model NewsArticle {
 }
 
 model Event {
-  id          String            @id @default(cuid())
-  title       String
-  slug        String            @unique
-  description String?
-  content     String?
-  imageUrl    String?
-  location    String?
-  startDate   DateTime
-  endDate     DateTime?
-  authorId    String?
-  status      PublicationStatus @default(DRAFT)
-  isFeatured  Boolean           @default(false)
-  metaTitle   String?
-  metaDesc    String?
-  createdAt   DateTime          @default(now())
-  updatedAt   DateTime          @updatedAt
+  id                String            @id @default(cuid())
+  title             String
+  slug              String            @unique
+  category          String            @default("General")
+  description       String?
+  content           String?
+  recapSummary      String?
+  highlights        String?
+  imageUrl          String?
+  location          String?
+  startDate         DateTime
+  endDate           DateTime?
+  isCompleted       Boolean           @default(false)
+  isRecentHighlight Boolean           @default(false)
+  authorId          String?
+  status            PublicationStatus @default(DRAFT)
+  isFeatured        Boolean           @default(false)
+  metaTitle         String?
+  metaDesc          String?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
 
-  author      User?             @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  author            User?             @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  photos            EventPhoto[]
 
   @@index([slug])
   @@index([status])
+  @@index([category])
   @@index([startDate])
+  @@index([isCompleted])
+  @@index([isRecentHighlight])
   @@index([isFeatured])
+}
+
+model EventPhoto {
+  id        String   @id @default(cuid())
+  eventId   String
+  imageUrl  String
+  caption   String?
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([eventId])
+  @@index([sortOrder])
 }
 
 // ─── Gallery ─────────────────────────────────────────────────────────────────
@@ -488,4 +513,84 @@ model Achievement {
   @@index([category])
   @@index([isPublished])
   @@index([sortOrder])
+}
+
+// ─── Exam Results ────────────────────────────────────────────────────────────
+
+model ExamResult {
+  id             String            @id @default(cuid())
+  title          String
+  slug           String            @unique
+  examType       String            @default("Terminal Exam")
+  academicYear   String
+  gradeLevel     String
+  stream         String?
+  summary        String?
+  resultFileUrl  String?
+  resultFileType String?
+  resultFileName String?
+  publishedDate  DateTime          @default(now())
+  publishedAt    DateTime?
+  status         PublicationStatus @default(DRAFT)
+  isFeatured     Boolean           @default(false)
+  authorId       String?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  author         User?             @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([slug])
+  @@index([status])
+  @@index([academicYear])
+  @@index([gradeLevel])
+  @@index([publishedDate])
+  @@index([isFeatured])
+}
+
+// ─── Career Vacancies ────────────────────────────────────────────────────────
+
+enum EmploymentType {
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+  TEMPORARY
+}
+
+enum VacancyStatus {
+  DRAFT
+  OPEN
+  CLOSED
+  ARCHIVED
+}
+
+model Vacancy {
+  id                      String         @id @default(cuid())
+  title                   String
+  slug                    String         @unique
+  department              String
+  employmentType          EmploymentType @default(FULL_TIME)
+  openings                Int            @default(1)
+  qualification           String
+  experience              String?
+  salaryRange             String?
+  description             String
+  applicationInstructions String?
+  contactEmail            String?
+  contactPhone            String?
+  attachmentUrl           String?
+  publishedDate           DateTime       @default(now())
+  deadline                DateTime?
+  status                  VacancyStatus  @default(DRAFT)
+  isFeatured              Boolean        @default(false)
+  authorId                String?
+  createdAt               DateTime       @default(now())
+  updatedAt               DateTime       @updatedAt
+
+  author                  User?          @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([slug])
+  @@index([status])
+  @@index([department])
+  @@index([deadline])
+  @@index([isFeatured])
 }

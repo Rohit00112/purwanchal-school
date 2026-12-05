@@ -10,7 +10,7 @@ import { generatePageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = generatePageMeta({
   title: "Contact Us | Location, Phone & Office Hours",
-  description: "Get in touch with Purwanchal Secondary Boarding School in Itahari-20, Tarahara, Sunsari. Phone, office hours, map directions and inquiry form.",
+  description: "Get in touch with Purwanchal Secondary Boarding School Pathshala College in Itahari-20, Tarahara, Sunsari. Phone, office hours, map directions and inquiry form.",
 });
 
 const details = [
@@ -101,7 +101,7 @@ export default function ContactPage() {
               </div>
               <div className="aspect-[16/9] w-full border-t border-line bg-cream-deep">
                 <iframe
-                  title="Purwanchal Secondary Boarding School location"
+                  title="Purwanchal Secondary Boarding School Pathshala College location"
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}

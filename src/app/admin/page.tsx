@@ -7,15 +7,17 @@ import {
   Calendar, 
   ExternalLink, 
   ArrowRight, 
-  Clock, 
   CheckCircle,
   AlertCircle,
-  Phone,
-  FileText
+  FileText,
+  GraduationCap,
+  Briefcase
 } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { formatDateShort } from "@/lib/utils";
+import { getStartOfTodayUTC } from "@/lib/utils/events";
+import { AdmissionInquiry, ContactMessage, PublicationStatus, VacancyStatus } from "@prisma/client";
 
 export const instant = false;
 
@@ -25,17 +27,33 @@ export default async function AdminRootPage() {
     redirect("/admin/login");
   }
 
-  let counts = { enquiries: 0, messages: 0, notices: 0, events: 0 };
-  let recentInquiries: any[] = [];
-  let recentMessages: any[] = [];
+  let counts = {
+    enquiries: 0,
+    messages: 0,
+    notices: 0,
+    events: 0,
+    recentEvents: 0,
+    results: 0,
+    publishedResults: 0,
+    vacancies: 0,
+    openVacancies: 0,
+  };
+  let recentInquiries: AdmissionInquiry[] = [];
+  let recentMessages: ContactMessage[] = [];
   let dbAvailable = true;
 
   try {
+    const startOfToday = getStartOfTodayUTC();
     const [
       enquiriesCount, 
       messagesCount, 
       noticesCount, 
       eventsCount,
+      recentEventsCount,
+      resultsCount,
+      publishedResultsCount,
+      vacanciesCount,
+      openVacanciesCount,
       inquiriesList,
       messagesList
     ] = await Promise.all([
@@ -43,6 +61,20 @@ export default async function AdminRootPage() {
       db.contactMessage.count(),
       db.newsArticle.count(),
       db.event.count(),
+      db.event.count({
+        where: {
+          status: PublicationStatus.PUBLISHED,
+          OR: [
+            { isCompleted: true },
+            { endDate: { lt: startOfToday } },
+            { AND: [{ endDate: null }, { startDate: { lt: startOfToday } }] },
+          ],
+        },
+      }),
+      db.examResult.count(),
+      db.examResult.count({ where: { status: PublicationStatus.PUBLISHED } }),
+      db.vacancy.count(),
+      db.vacancy.count({ where: { status: VacancyStatus.OPEN } }),
       db.admissionInquiry.findMany({
         take: 5,
         orderBy: { submittedAt: "desc" },
@@ -57,7 +89,12 @@ export default async function AdminRootPage() {
       enquiries: enquiriesCount, 
       messages: messagesCount, 
       notices: noticesCount, 
-      events: eventsCount 
+      events: eventsCount,
+      recentEvents: recentEventsCount,
+      results: resultsCount,
+      publishedResults: publishedResultsCount,
+      vacancies: vacanciesCount,
+      openVacancies: openVacanciesCount,
     };
     recentInquiries = inquiriesList;
     recentMessages = messagesList;
@@ -84,7 +121,7 @@ export default async function AdminRootPage() {
               Welcome, {session.user.name || "Administrator"}
             </h1>
             <p className="mt-1 text-xs sm:text-sm text-slate-500">
-              Purwanchal Secondary Boarding School · Itahari-20, Tarahara, Sunsari
+              Purwanchal Secondary Boarding School Pathshala College · Itahari-20, Tarahara, Sunsari
             </p>
           </div>
 
@@ -101,7 +138,19 @@ export default async function AdminRootPage() {
         </div>
       </div>
 
-      {/* 4 Primary Metric Stat Cards */}
+      {!dbAvailable && (
+        <div
+          role="alert"
+          className="rounded-xl border border-red-200 bg-red-50 p-4 text-xs text-red-700 flex items-center gap-2"
+        >
+          <AlertCircle className="size-4 shrink-0" aria-hidden="true" />
+          <span>
+            Database server is currently unreachable. Counters below cannot reflect live records until the database connection is restored.
+          </span>
+        </div>
+      )}
+
+      {/* Primary Metric Stat Cards */}
       <section aria-labelledby="overview-stats">
         <div className="flex items-center justify-between mb-4">
           <h2 id="overview-stats" className="font-serif text-lg font-bold text-ink">
@@ -168,7 +217,7 @@ export default async function AdminRootPage() {
           <Link href="/admin/events" className="card-interactive block rounded-xl border border-line bg-white p-5 shadow-xs hover:border-sun-400 transition-all">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                Calendar Events
+                Events &amp; Recaps
               </span>
               <div className="flex size-9 items-center justify-center rounded-lg bg-sun-50 text-sun-600">
                 <Calendar className="size-4" />
@@ -178,7 +227,63 @@ export default async function AdminRootPage() {
               {counts.events}
             </p>
             <p className="mt-1 text-xs text-sun-600 font-medium flex items-center justify-between">
-              <span>Organize school schedule</span>
+              <span>{counts.recentEvents} recent / completed</span>
+              <ArrowRight className="size-3" />
+            </p>
+          </Link>
+        </div>
+
+        <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <Link href="/admin/results" className="card-interactive block rounded-xl border border-line bg-white p-5 shadow-xs hover:border-brand-300 transition-all">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                Exam Results
+              </span>
+              <div className="flex size-9 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
+                <GraduationCap className="size-4" />
+              </div>
+            </div>
+            <p className="mt-3 font-serif text-3xl font-bold text-ink">
+              {counts.results}
+            </p>
+            <p className="mt-1 text-xs text-brand-700 font-medium flex items-center justify-between">
+              <span>{counts.publishedResults} published result sheets</span>
+              <ArrowRight className="size-3" />
+            </p>
+          </Link>
+
+          <Link href="/admin/vacancies" className="card-interactive block rounded-xl border border-line bg-white p-5 shadow-xs hover:border-sun-400 transition-all">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                Career Vacancies
+              </span>
+              <div className="flex size-9 items-center justify-center rounded-lg bg-sun-50 text-sun-600">
+                <Briefcase className="size-4" />
+              </div>
+            </div>
+            <p className="mt-3 font-serif text-3xl font-bold text-ink">
+              {counts.vacancies}
+            </p>
+            <p className="mt-1 text-xs text-sun-600 font-medium flex items-center justify-between">
+              <span>{counts.openVacancies} open recruitment postings</span>
+              <ArrowRight className="size-3" />
+            </p>
+          </Link>
+
+          <Link href="/admin/events" className="card-interactive block rounded-xl border border-line bg-white p-5 shadow-xs hover:border-brand-300 transition-all">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                Recent Events
+              </span>
+              <div className="flex size-9 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
+                <CheckCircle className="size-4" />
+              </div>
+            </div>
+            <p className="mt-3 font-serif text-3xl font-bold text-ink">
+              {counts.recentEvents}
+            </p>
+            <p className="mt-1 text-xs text-brand-700 font-medium flex items-center justify-between">
+              <span>Manage recaps &amp; event photos</span>
               <ArrowRight className="size-3" />
             </p>
           </Link>

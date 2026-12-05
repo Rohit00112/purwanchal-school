@@ -7,7 +7,7 @@ export const instant = false;
 
 export const metadata = {
   title: "Admission Inquiries | Administrative Portal",
-  description: "Manage admission inquiries and applications for Purwanchal Secondary Boarding School.",
+  description: "Manage admission inquiries and applications for Purwanchal Secondary Boarding School Pathshala College.",
 };
 
 export default async function AdminInquiriesPage() {

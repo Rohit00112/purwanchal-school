@@ -1,6 +1,6 @@
 export const siteConfig = {
-  name: "Purwanchal Secondary Boarding School",
-  nameShort: "Purwanchal School",
+  name: "Purwanchal Secondary Boarding School Pathshala College",
+  nameShort: "Purwanchal School & College",
   tagline: "Building Knowledge, Inspiring Futures",
   description:
     "An academic institution in Itahari-20, Tarahara, Sunsari, providing structured learning, scientific exploration, and moral discipline from Nursery through Grade 12.",
@@ -24,7 +24,15 @@ export const siteConfig = {
 export const navLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Academics", href: "/academics" },
+  {
+    label: "Courses",
+    href: "/courses",
+    children: [
+      { label: "School Divisions (Nursery to SEE)", href: "/courses#ecd" },
+      { label: "Higher Secondary (+2 NEB)", href: "/courses#plus-two" },
+      { label: "BBA (TU Affiliated)", href: "/courses#bba" },
+    ],
+  },
   { label: "Facilities", href: "/facilities" },
   { label: "Admissions", href: "/admissions" },
   {
@@ -36,6 +44,7 @@ export const navLinks = [
     ],
   },
   { label: "Gallery", href: "/gallery" },
+  { label: "Virtual Tour", href: "/virtual-tour" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
@@ -49,6 +58,6 @@ export const academicLevels = [
 
 export const plusTwoStreams = [
   { label: "Management", value: "management" },
-  { label: "Computer Science", value: "computer-science" },
-  { label: "Education", value: "education" },
+  { label: "Science", value: "science" },
+  { label: "Hotel Management", value: "hotel-management" },
 ] as const;

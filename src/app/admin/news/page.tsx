@@ -7,7 +7,7 @@ export const instant = false;
 
 export const metadata = {
   title: "Notices & Circulars CMS | Administrative Portal",
-  description: "Create, edit, and publish school notices and circulars for Purwanchal Secondary Boarding School.",
+  description: "Create, edit, and publish school notices and circulars for Purwanchal Secondary Boarding School Pathshala College.",
 };
 
 export default async function AdminNewsPage() {

@@ -8,7 +8,7 @@ import { LoginForm } from "@/components/admin/LoginForm";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Administrative Staff Portal | Purwanchal Secondary Boarding School",
+  title: "Administrative Staff Portal | Purwanchal Secondary Boarding School Pathshala College",
   robots: { index: false, follow: false },
 };
 
@@ -44,7 +44,7 @@ export default async function AdminLoginPage() {
             <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-slate-50 border border-slate-200 p-2 shadow-xs">
               <Image
                 src="/logo/logo-web.png"
-                alt="Purwanchal Secondary Boarding School"
+                alt="Purwanchal Secondary Boarding School Pathshala College"
                 width={52}
                 height={52}
                 className="w-full h-full object-contain"
@@ -57,7 +57,7 @@ export default async function AdminLoginPage() {
                 Administrative Portal
               </h1>
               <p className="mt-1 text-xs text-slate-500">
-                Purwanchal Secondary Boarding School · Tarahara
+                Purwanchal Secondary Boarding School Pathshala College · Tarahara
               </p>
             </div>
           </div>

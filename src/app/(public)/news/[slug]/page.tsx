@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const article = await getArticle(slug);
   return {
     title: article ? `${article.title} | News & Notices` : "Notice not found | News & Notices",
-    description: article?.excerpt || "School notice from Purwanchal Secondary Boarding School.",
+    description: article?.excerpt || "School notice from Purwanchal Secondary Boarding School Pathshala College.",
   };
 }
 
