@@ -13,8 +13,8 @@ const pillars = [
   },
   {
     icon: Laptop,
-    title: "+2 (NEB) & BBA (TU) Pathways",
-    description: "NEB-affiliated +2 streams in Management, Science, and Hotel Management, along with Tribhuvan University BBA."
+    title: "+2 (NEB) & BBS (TU) Pathways",
+    description: "NEB-affiliated +2 streams in Management, Science, and Hotel Management, along with Tribhuvan University BBS."
   },
   {
     icon: Users,

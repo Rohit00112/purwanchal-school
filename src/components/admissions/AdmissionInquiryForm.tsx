@@ -34,7 +34,7 @@ const gradeOptions = [
   },
   {
     group: "Undergraduate (TU)",
-    options: ["BBA (TU Affiliated)"],
+    options: ["BBS (TU Affiliated)"],
   },
 ];
 

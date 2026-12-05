@@ -54,7 +54,7 @@ async function main() {
       title: "Admissions Open for Academic Session 2081/2082 (Nursery to Grade 11)",
       slug: "admissions-open-academic-session-2081-2082",
       excerpt: "Application forms for the upcoming academic session are now available at the administrative office and through our online portal. Diagnostic evaluations occur weekly.",
-      content: `Purwanchal Secondary Boarding School Pathshala College announces that enrollment applications for the new academic session 2081/2082 are officially open for Nursery through Grade 9, Grade 11 Higher Secondary streams (+2 in Management, Science, and Hotel Management), and Tribhuvan University BBA.
+      content: `Purwanchal Secondary Boarding School Pathshala College announces that enrollment applications for the new academic session 2081/2082 are officially open for Nursery through Grade 9, Grade 11 Higher Secondary streams (+2 in Management, Science, and Hotel Management), and Tribhuvan University BBS.
 
 Interested parents and guardians are cordially invited to visit our administrative front desk in Tarahara, Itahari-20, between 9:00 AM and 4:30 PM (Sunday to Friday) to obtain the school prospectus, registration kit, and schedule placement assessments.
 
@@ -329,7 +329,7 @@ Please coordinate with your respective route drivers. Contact the transport supe
       name: "Purwanchal Secondary Boarding School Pathshala College",
       nameNepali: "पूर्वाञ्चल माध्यमिक आवासीय विद्यालय",
       tagline: "Building Knowledge. Inspiring Futures with Discipline & Character.",
-      description: "Established in 1994 AD (2051 BS) in Itahari-20, Tarahara, Sunsari. Providing disciplined, high-standard education from Nursery to Grade 12 (+2 Management, Science, and Hotel Management) and BBA (TU).",
+      description: "Established in 1994 AD (2051 BS) in Itahari-20, Tarahara, Sunsari. Providing disciplined, high-standard education from Nursery to Grade 12 (+2 Management, Science, and Hotel Management) and BBS (TU).",
       address: "Itahari-20, Tarahara, Sunsari, Koshi Province, Nepal",
       phone: "+977-25-475403",
       email: "info@purwanchalschool.edu.np",

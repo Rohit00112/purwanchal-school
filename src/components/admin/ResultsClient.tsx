@@ -67,7 +67,7 @@ const GRADE_LEVEL_OPTIONS = [
   "Grade 11 & 12 (+2)",
   "Grade 11 (+2)",
   "Grade 12 (+2)",
-  "BBA (TU)",
+  "BBS (TU)",
   "All Grades (Nursery to Grade 12)",
 ];
 
@@ -653,7 +653,7 @@ export function ResultsClient({
                     type="text"
                     value={formStream}
                     onChange={(e) => setFormStream(e.target.value)}
-                    placeholder="e.g., Management, Science, Hotel Management, BBA (TU)"
+                    placeholder="e.g., Management, Science, Hotel Management, BBS (TU)"
                     className="w-full rounded-lg border border-line p-2.5 text-xs text-ink placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-brand-700"
                   />
                 </div>

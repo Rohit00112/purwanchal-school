@@ -37,11 +37,11 @@ const TOUR_STOPS: TourStop[] = [
     image: images.campusWide,
     alt: "Illustrative photograph of school campus buildings and courtyard",
     summary:
-      "Central campus block housing administrative offices, assembly grounds, and dedicated wings from Early Childhood through Bachelor's (BBA).",
+      "Central campus block housing administrative offices, assembly grounds, and dedicated wings from Early Childhood through Bachelor's (BBS).",
     highlights: [
       "Reception & parent consultation desk",
       "Assembly courtyard for daily prayers and ceremonies",
-      "Separated wings for Pre-Primary, School, +2, and BBA",
+      "Separated wings for Pre-Primary, School, +2, and BBS",
     ],
   },
   {
@@ -52,10 +52,10 @@ const TOUR_STOPS: TourStop[] = [
     image: images.heroClassroom,
     alt: "Illustrative photograph of a bright classroom learning environment",
     summary:
-      "Well-ventilated classrooms and seminar halls designed for interactive instruction across ECD, SEE, NEB +2, and Tribhuvan University BBA classes.",
+      "Well-ventilated classrooms and seminar halls designed for interactive instruction across ECD, SEE, NEB +2, and Tribhuvan University BBS classes.",
     highlights: [
       "Structured seating for focused classroom discussion",
-      "Dedicated +2 Science, Management, and BBA lecture rooms",
+      "Dedicated +2 Science, Management, and BBS lecture rooms",
       "Visual presentation support for case studies and seminars",
     ],
   },
@@ -82,7 +82,7 @@ const TOUR_STOPS: TourStop[] = [
     image: images.computerLab,
     alt: "Illustrative photograph of a networked computer laboratory",
     summary:
-      "Workstations supporting practical ICT literacy, +2 Science computer electives, and BBA business information systems coursework.",
+      "Workstations supporting practical ICT literacy, +2 Science computer electives, and BBS business data analysis coursework.",
     highlights: [
       "Individual workstation access during scheduled practicals",
       "Programming, spreadsheet modeling, and database exercises",
@@ -97,9 +97,9 @@ const TOUR_STOPS: TourStop[] = [
     image: images.library,
     alt: "Illustrative photograph of a quiet library and study tables",
     summary:
-      "Quiet reading and reference space stocked with school textbooks, NEB +2 reference guides, and TU BBA management literature.",
+      "Quiet reading and reference space stocked with school textbooks, NEB +2 reference guides, and TU BBS management literature.",
     highlights: [
-      "Reference section for SEE, +2, and BBA exam preparation",
+      "Reference section for SEE, +2, and BBS exam preparation",
       "Quiet individual reading desks",
       "Guided borrowing arrangements through the school librarian",
     ],

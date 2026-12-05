@@ -23,7 +23,7 @@ const NAV_ITEMS = [
     label: "Courses",
     href: "/courses",
     children: [
-      { label: "All courses (Nursery to BBA)", href: "/courses", desc: "Complete academic pathway" },
+      { label: "All courses (Nursery to BBS)", href: "/courses", desc: "Complete academic pathway" },
       { label: "School divisions", href: "/courses#ecd", desc: "Nursery through Grade 10 (SEE)" },
       {
         label: "Higher secondary (+2 NEB)",
@@ -31,8 +31,8 @@ const NAV_ITEMS = [
         desc: "Management, Science and Hotel Management",
       },
       {
-        label: "BBA (TU affiliated)",
-        href: "/courses#bba",
+        label: "BBS (TU affiliated)",
+        href: "/courses#bbs",
         desc: "4-year Tribhuvan University undergraduate program",
       },
       { label: "Academic calendar", href: "/courses#calendar", desc: "Terms and assessments" },

@@ -27,6 +27,11 @@ import {
   deleteVacancyRecord,
   updateVacancyRecord,
 } from "@/server/services/vacancies";
+import {
+  createAchievementRecord,
+  deleteAchievementRecord,
+  updateAchievementRecord,
+} from "@/server/services/achievements";
 
 // ─── Authentication Guard ───────────────────────────────────────────────────
 
@@ -517,6 +522,59 @@ export async function deleteGalleryMedia(id: string) {
   await db.galleryMedia.delete({
     where: { id },
   });
+
+  revalidatePath("/admin");
+  revalidatePath("/admin/gallery");
+  revalidatePath("/gallery");
+  return { success: true };
+}
+
+// ─── Achievements Actions ───────────────────────────────────────────────────
+
+export interface AchievementFormData {
+  title: string;
+  description?: string;
+  category?: string;
+  year?: number | null;
+  imageUrl?: string;
+  isPublished?: boolean;
+  sortOrder?: number;
+}
+
+export async function createAchievement(data: AchievementFormData) {
+  await requireAdmin();
+
+  const created = await createAchievementRecord({
+    title: data.title,
+    description: data.description,
+    category: data.category,
+    year: data.year ?? null,
+    imageUrl: data.imageUrl,
+    isPublished: data.isPublished !== undefined ? data.isPublished : true,
+    sortOrder: data.sortOrder ?? 0,
+  });
+
+  revalidatePath("/admin");
+  revalidatePath("/admin/gallery");
+  revalidatePath("/gallery");
+  return { success: true, achievement: created };
+}
+
+export async function updateAchievement(id: string, data: Partial<AchievementFormData>) {
+  await requireAdmin();
+
+  const updated = await updateAchievementRecord(id, data);
+
+  revalidatePath("/admin");
+  revalidatePath("/admin/gallery");
+  revalidatePath("/gallery");
+  return { success: true, achievement: updated };
+}
+
+export async function deleteAchievement(id: string) {
+  await requireAdmin();
+
+  await deleteAchievementRecord(id);
 
   revalidatePath("/admin");
   revalidatePath("/admin/gallery");

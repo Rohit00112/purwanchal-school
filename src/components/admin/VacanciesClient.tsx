@@ -62,7 +62,7 @@ const DEPARTMENT_SUGGESTIONS = [
   "Science & Mathematics",
   "English & Languages",
   "Information Technology & Computer Science",
-  "Management & BBA (TU)",
+  "Management & BBS (TU)",
   "Hotel Management & Hospitality (+2)",
   "Administration & Accounts",
   "Support & Transportation",

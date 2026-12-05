@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Phone, CheckCircle, Compass } from "lucide-react";
+import { ArrowRight, Phone, CheckCircle } from "lucide-react";
 import { images } from "@/config/images";
 import { siteConfig } from "@/config/site";
 import { Reveal, StaggerContainer, StaggerItem } from "@/components/shared/Reveal";
@@ -17,9 +17,9 @@ const credentials = [
     desc: "From Early Childhood to Higher Secondary"
   },
   {
-    title: "+2 & BBA (TU)",
+    title: "+2 & BBS (TU)",
     sub: "NEB & TU Affiliated",
-    desc: "Management, Science, Hotel Management & BBA"
+    desc: "Management, Science, Hotel Management & BBS"
   },
   {
     title: "Tarahara, Itahari-20",
@@ -58,11 +58,11 @@ export function HeroSection() {
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
               For three decades, Purwanchal has provided children in Eastern Nepal with a disciplined,
               caring, and academically rigorous environment. Teaching Nursery through Grade 10 SEE preparation,
-              Higher Secondary (+2) in Management, Science, and Hotel Management, and Tribhuvan University BBA.
+              Higher Secondary (+2) in Management, Science, and Hotel Management, and Tribhuvan University BBS.
             </p>
 
             {/* Direct Action Buttons with Micro-transitions */}
-            <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+            <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
               <Link
                 href="/admissions"
                 className="btn btn-primary group !px-6 !py-3.5 !text-sm !font-bold shadow-xs"
@@ -71,15 +71,8 @@ export function HeroSection() {
                 <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
               </Link>
               <Link
-                href="/virtual-tour"
-                className="btn border border-sun-400 bg-sun-100 text-brand-950 hover:bg-sun-200 !px-5 !py-3.5 !text-sm !font-bold"
-              >
-                <Compass className="size-4 shrink-0 text-brand-800" aria-hidden="true" />
-                Virtual Tour
-              </Link>
-              <Link
                 href="/courses"
-                className="btn btn-outline !px-5 !py-3.5 !text-sm !font-semibold"
+                className="btn btn-outline !px-6 !py-3.5 !text-sm !font-semibold"
               >
                 Explore Courses
               </Link>

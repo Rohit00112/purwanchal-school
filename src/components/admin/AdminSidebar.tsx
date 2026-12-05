@@ -34,7 +34,7 @@ const NAV_MODULES = [
   { label: "Events & Recent Activities", href: "/admin/events", icon: Calendar },
   { label: "Exam Results", href: "/admin/results", icon: GraduationCap },
   { label: "Career Vacancies", href: "/admin/vacancies", icon: Briefcase },
-  { label: "Campus Gallery", href: "/admin/gallery", icon: ImageIcon },
+  { label: "Gallery & Achievements", href: "/admin/gallery", icon: ImageIcon },
   { label: "School Settings", href: "/admin/settings", icon: Settings },
 ];
 

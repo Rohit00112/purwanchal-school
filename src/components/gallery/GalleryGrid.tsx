@@ -6,15 +6,16 @@ import { X, ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { images } from "@/config/images";
 
-interface GalleryItem {
+export interface GalleryItem {
   id: string;
   title: string;
   category: string;
   alt: string;
   image: string;
+  caption?: string | null;
 }
 
-const galleryItems: GalleryItem[] = [
+const defaultGalleryItems: GalleryItem[] = [
   { id: "1", title: "Science laboratory", category: "Academics", alt: "Illustrative photograph of a science laboratory", image: images.scienceLab },
   { id: "2", title: "Sports ground", category: "Sports", alt: "Illustrative photograph of a sports ground", image: images.sports },
   { id: "3", title: "Classroom", category: "Classroom", alt: "Illustrative photograph of a classroom", image: images.heroClassroom },
@@ -26,9 +27,17 @@ const galleryItems: GalleryItem[] = [
   { id: "9", title: "Library", category: "Campus", alt: "Illustrative photograph of a library", image: images.library },
 ];
 
-const categories = ["All", "Academics", "Sports", "Classroom", "Cultural", "Campus"];
+export function GalleryGrid({ customItems = [] }: { customItems?: GalleryItem[] }) {
+  const galleryItems = React.useMemo(
+    () => (customItems.length > 0 ? [...customItems, ...defaultGalleryItems] : defaultGalleryItems),
+    [customItems]
+  );
 
-export function GalleryGrid() {
+  const categories = React.useMemo(
+    () => ["All", ...Array.from(new Set(galleryItems.map((item) => item.category)))],
+    [galleryItems]
+  );
+
   const [category, setCategory] = React.useState("All");
   const [active, setActive] = React.useState<GalleryItem | null>(null);
   const dialogRef = React.useRef<HTMLDivElement>(null);
@@ -38,7 +47,7 @@ export function GalleryGrid() {
 
   const filtered = React.useMemo(
     () => (category === "All" ? galleryItems : galleryItems.filter((item) => item.category === category)),
-    [category]
+    [category, galleryItems]
   );
 
   const index = active ? filtered.findIndex((item) => item.id === active.id) : -1;
@@ -111,7 +120,7 @@ export function GalleryGrid() {
   }, [active, move]);
 
   return (
-    <section className="bg-cream py-16 sm:py-20">
+    <section id="campus-photos" className="scroll-mt-24 bg-cream py-16 sm:py-20">
       <div className="shell">
         <div className="mb-10 flex flex-wrap justify-center gap-2">
           {categories.map((cat) => (
@@ -147,6 +156,10 @@ export function GalleryGrid() {
                   fill
                   sizes="(max-width: 640px) 100vw, 33vw"
                   className="img-cover object-center"
+                  unoptimized={
+                    item.image.startsWith("http") &&
+                    !item.image.includes("images.unsplash.com")
+                  }
                 />
                 <span className="absolute left-3 top-3 rounded bg-white/95 px-2 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-brand-700">
                   {item.category}
@@ -157,7 +170,9 @@ export function GalleryGrid() {
               </span>
               <span className="flex flex-1 flex-col p-4">
                 <span className="block text-sm font-extrabold text-ink">{item.title}</span>
-                <span className="mt-1 block text-xs text-ink-soft">Illustrative photograph</span>
+                <span className="mt-1 block text-xs text-ink-soft">
+                  {item.caption || "Illustrative photograph"}
+                </span>
               </span>
               <span className="sr-only">Open {item.title} in full screen</span>
             </button>
@@ -207,12 +222,24 @@ export function GalleryGrid() {
 
           <figure className="relative z-[1] w-full max-w-5xl" onClick={(event) => event.stopPropagation()}>
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-brand-900">
-              <Image src={active.image} alt={active.alt} fill sizes="90vw" className="img-cover object-contain" />
+              <Image
+                src={active.image}
+                alt={active.alt}
+                fill
+                sizes="90vw"
+                className="img-cover object-contain"
+                unoptimized={
+                  active.image.startsWith("http") &&
+                  !active.image.includes("images.unsplash.com")
+                }
+              />
             </div>
             <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-2 text-white">
               <div>
                 <p className="text-base font-extrabold sm:text-lg">{active.title}</p>
-                <p className="mt-1 text-sm text-white/80">Illustrative photograph. Not an image of Purwanchal School.</p>
+                <p className="mt-1 text-sm text-white/80">
+                  {active.caption || "Illustrative photograph. Not an image of Purwanchal School."}
+                </p>
               </div>
               <span className="text-sm font-semibold text-sun-300">{index + 1} / {filtered.length}</span>
             </figcaption>

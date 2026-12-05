@@ -30,7 +30,7 @@ export const navLinks = [
     children: [
       { label: "School Divisions (Nursery to SEE)", href: "/courses#ecd" },
       { label: "Higher Secondary (+2 NEB)", href: "/courses#plus-two" },
-      { label: "BBA (TU Affiliated)", href: "/courses#bba" },
+      { label: "BBS (TU Affiliated)", href: "/courses#bbs" },
     ],
   },
   { label: "Facilities", href: "/facilities" },

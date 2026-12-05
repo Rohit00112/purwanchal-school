@@ -225,14 +225,34 @@ export type FacilityInput = z.infer<typeof facilitySchema>;
 export const galleryMediaSchema = z.object({
   title: z.string().max(200).optional().or(z.literal("")),
   description: z.string().max(500).optional().or(z.literal("")),
-  imageUrl: z.string().url(),
-  thumbnailUrl: z.string().url().optional().or(z.literal("")),
+  imageUrl: urlOrPathSchema.refine((v) => v.length > 0, "Photo URL is required"),
+  thumbnailUrl: urlOrPathSchema.optional().or(z.literal("")),
   categoryId: z.string().optional().or(z.literal("")),
   mediaType: z.string().default("image"),
-  videoUrl: z.string().url().optional().or(z.literal("")),
+  videoUrl: urlOrPathSchema.optional().or(z.literal("")),
   sortOrder: z.number().int().default(0),
   isPublished: z.boolean().default(true),
   isFeatured: z.boolean().default(false),
 });
 
 export type GalleryMediaInput = z.infer<typeof galleryMediaSchema>;
+
+export const achievementSchema = z.object({
+  title: z.string().trim().min(3, "Achievement title must be at least 3 characters").max(200),
+  description: z.string().trim().max(2000).optional().or(z.literal("")),
+  category: z.string().trim().max(80).optional().or(z.literal("")),
+  year: z
+    .preprocess(
+      (val) => (val === "" || val === null || val === undefined ? null : val),
+      z.coerce.number().int().min(1990, "Year must be 1990 or later").max(2100).nullable()
+    )
+    .optional(),
+  imageUrl: urlOrPathSchema.optional().or(z.literal("")),
+  isPublished: z.boolean().default(true),
+  sortOrder: z.coerce.number().int().min(0).default(0),
+});
+
+export const achievementUpdateSchema = achievementSchema.partial();
+
+export type AchievementInput = z.infer<typeof achievementSchema>;
+export type AchievementUpdateInput = z.infer<typeof achievementUpdateSchema>;

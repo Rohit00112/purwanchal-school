@@ -60,7 +60,7 @@ export function PrincipalMessage() {
                 Over thirty years, education has evolved rapidly with computing technology and changing global
                 competencies. We have met this challenge by equipping modern computer laboratories, expanding
                 hands-on science experiments, and introducing specialized Higher Secondary (+2) streams
-                in Management, Science, and Hotel Management, alongside Tribhuvan University BBA.
+                in Management, Science, and Hotel Management, alongside Tribhuvan University BBS.
               </p>
               <p>
                 Yet, our core belief remains steadfast: academic success must always walk hand in hand with moral

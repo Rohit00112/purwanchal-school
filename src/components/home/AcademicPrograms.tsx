@@ -68,7 +68,7 @@ const plusTwoStreams = [
       "Business Mathematics",
       "Marketing",
     ],
-    outcome: "Prepares students for BBA, BBS, Chartered Accountancy (CA), and leadership careers.",
+    outcome: "Prepares students for BBS, Chartered Accountancy (CA), banking, and management careers.",
   },
   {
     name: "Science",
@@ -94,18 +94,18 @@ const plusTwoStreams = [
   },
 ];
 
-const bbaHighlights = [
+const bbsHighlights = [
   {
     title: "Tribhuvan University (TU) Curriculum",
-    desc: "4-year (8-semester, 120-credit) management degree structured under TU Faculty of Management.",
+    desc: "4-year annual system degree structured under the TU Faculty of Management.",
   },
   {
-    title: "Core Business & Analytics",
-    desc: "Micro & Macroeconomics, Financial Accounting, Corporate Finance, Marketing, HR, and IT Systems.",
+    title: "Core Business & Concentration",
+    desc: "Accounting, Finance, Economics, Marketing, Management, and 4th-year specialization streams.",
   },
   {
-    title: "Practical Exposure & Internship",
-    desc: "Case studies, business presentations, summer project report, and supervised industry internship.",
+    title: "Fieldwork & Final Project",
+    desc: "Business research methods, organizational fieldwork, MGT 401 project report, and viva-voce.",
   },
 ];
 
@@ -115,7 +115,7 @@ export function AcademicPrograms() {
       <div className="shell">
         <SectionHeading
           badge="Curriculum & Pathways"
-          title="Structured Courses from Nursery to BBA (TU)"
+          title="Structured Courses from Nursery to BBS (TU)"
           description="A progressive educational framework spanning NEB school and +2 programs through Tribhuvan University (TU) undergraduate management."
           action={
             <Link
@@ -267,7 +267,7 @@ export function AcademicPrograms() {
           </div>
         </Reveal>
 
-        {/* Undergraduate Program: BBA (TU Affiliated) */}
+        {/* Undergraduate Program: BBS (TU Affiliated) */}
         <Reveal delay={0.25} y={20} className="mt-8 rounded-xl border border-line bg-slate-bg p-7 sm:p-10">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
@@ -278,32 +278,32 @@ export function AcademicPrograms() {
                 <span>Undergraduate Management</span>
               </div>
               <h3 className="mt-2 font-serif text-2xl sm:text-3xl font-bold text-ink leading-snug">
-                Bachelor of Business Administration (BBA)
+                Bachelor of Business Studies (BBS)
               </h3>
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                A 4-year, 8-semester management degree under Tribhuvan University designed to develop
-                analytical leaders, finance and marketing specialists, and entrepreneurs in Eastern Nepal.
+                A 4-year annual system management degree under Tribhuvan University designed to develop
+                accounting professionals, financial analysts, business leaders, and entrepreneurs in Eastern Nepal.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link
-                href="/courses#bba"
+                href="/courses#bbs"
                 className="btn btn-primary !px-5 !py-3 !text-xs sm:!text-sm !font-bold"
               >
-                Explore BBA (TU) Details
+                Explore BBS (TU) Details
               </Link>
               <Link
                 href="/admissions#inquiry-form"
                 className="btn btn-outline !px-5 !py-3 !text-xs sm:!text-sm !font-semibold"
               >
-                BBA Admission Inquiry
+                BBS Admission Inquiry
               </Link>
             </div>
           </div>
 
           <div className="mt-7 grid gap-4 md:grid-cols-3 border-t border-line pt-6">
-            {bbaHighlights.map((item) => (
+            {bbsHighlights.map((item) => (
               <div key={item.title} className="rounded-lg border border-line bg-white p-5">
                 <h4 className="font-serif text-sm font-bold text-ink">{item.title}</h4>
                 <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{item.desc}</p>

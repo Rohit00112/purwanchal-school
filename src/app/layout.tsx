@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     "+2 Management Tarahara",
     "+2 Science Itahari",
     "+2 Hotel Management Tarahara",
-    "BBA TU Tarahara",
+    "BBS TU Tarahara",
     "SEE school Nepal",
   ],
   authors: [{ name: siteConfig.name }],

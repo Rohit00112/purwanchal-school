@@ -42,7 +42,7 @@ export function AdmissionCTA() {
 
             <p className="mt-4 text-sm sm:text-base leading-relaxed text-white/85">
               Admissions are open for Nursery through Grade 9, Grade 11 (+2 in Management,
-              Science, and Hotel Management), and BBA (TU). We welcome families to visit our Tarahara campus
+              Science, and Hotel Management), and BBS (TU). We welcome families to visit our Tarahara campus
               and discover our supportive learning community.
             </p>
 

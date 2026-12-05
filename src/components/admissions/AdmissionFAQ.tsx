@@ -7,7 +7,7 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 
 const faqs = [
   { q: "When does the new academic session begin?", a: "The session begins in Baishakh (mid-April). Applications open around Chaitra (March to April). Grade 11 admissions follow the publication of SEE results." },
-  { q: "Which +2 streams and college programs do you offer?", a: "Three NEB-affiliated +2 streams (Management, Science, and Hotel Management) as well as the 4-year Tribhuvan University (TU) BBA undergraduate program." },
+  { q: "Which +2 streams and college programs do you offer?", a: "Three NEB-affiliated +2 streams (Management, Science, and Hotel Management) as well as the 4-year Tribhuvan University (TU) BBS undergraduate program." },
   { q: "Is an entrance test required?", a: "Pre-primary admission is based on a friendly interaction. Grades 1 to 9 and 11 have short diagnostic assessments in English, Mathematics and Science to guide placement." },
   { q: "Do you provide school transportation?", a: "Yes. Our buses cover Itahari-20, Tarahara and surrounding neighbourhoods. Routes and pick-up points are confirmed at registration." },
   { q: "How will I track my child's progress?", a: "Through terminal report cards, parent-teacher meetings and our mobile portal, which delivers attendance, routines and homework updates to your phone." },

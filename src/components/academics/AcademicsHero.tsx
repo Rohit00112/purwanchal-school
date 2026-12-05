@@ -7,10 +7,10 @@ export function AcademicsHero() {
       title={
         <>
           Courses from{" "}
-          <span className="font-editorial italic font-medium text-sun-300">Nursery to BBA (TU)</span>.
+          <span className="font-editorial italic font-medium text-sun-300">Nursery to BBS (TU)</span>.
         </>
       }
-      description="School divisions from Nursery through SEE, NEB +2 streams in Management, Science, and Hotel Management, and Tribhuvan University BBA."
+      description="School divisions from Nursery through SEE, NEB +2 streams in Management, Science, and Hotel Management, and Tribhuvan University BBS."
       image={images.lecture}
       crumbs={[{ label: "Courses" }]}
     />

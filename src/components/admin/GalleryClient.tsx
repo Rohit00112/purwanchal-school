@@ -7,11 +7,8 @@ import {
   Plus, 
   Trash2, 
   X, 
-  ExternalLink,
   Star,
-  Eye,
-  CheckCircle,
-  Filter
+  Eye
 } from "lucide-react";
 import { 
   createGalleryMedia, 
@@ -19,6 +16,10 @@ import {
   GalleryFormData 
 } from "@/server/actions/admin";
 import { ImageUpload } from "@/components/admin/ImageUpload";
+import {
+  AchievementsManager,
+  type AdminAchievementItem,
+} from "@/components/admin/AchievementsManager";
 
 interface GalleryCategoryItem {
   id: string;
@@ -40,10 +41,13 @@ interface MediaItem {
 export function GalleryClient({
   initialMedia,
   categories,
+  initialAchievements = [],
 }: {
   initialMedia: MediaItem[];
   categories: GalleryCategoryItem[];
+  initialAchievements?: AdminAchievementItem[];
 }) {
+  const [activeTab, setActiveTab] = React.useState<"photos" | "achievements">("photos");
   const [mediaList, setMediaList] = React.useState<MediaItem[]>(initialMedia);
   const [selectedCategory, setSelectedCategory] = React.useState<string>("ALL");
   const [isModalOpen, setIsModalOpen] = React.useState(false);
@@ -57,10 +61,6 @@ export function GalleryClient({
 
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [actionSuccess, setActionSuccess] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    setMediaList(initialMedia);
-  }, [initialMedia]);
 
   const openAddModal = () => {
     setFormTitle("");
@@ -95,8 +95,8 @@ export function GalleryClient({
       setActionSuccess("Photo added to campus gallery.");
       setIsModalOpen(false);
       setTimeout(() => setActionSuccess(null), 3000);
-    } catch (err: any) {
-      alert(err?.message || "Failed to add image.");
+    } catch (err: unknown) {
+      alert(err instanceof Error ? err.message : "Failed to add image.");
     } finally {
       setIsSubmitting(false);
     }
@@ -137,10 +137,10 @@ export function GalleryClient({
             <span className="text-xs text-slate-500">Visual Portfolio</span>
           </div>
           <h1 className="mt-2 font-serif text-2xl sm:text-3xl font-bold text-ink">
-            Campus Photo Gallery
+            Campus Gallery &amp; Achievements
           </h1>
           <p className="mt-1 text-xs sm:text-sm text-slate-500">
-            Showcase classrooms, science &amp; computer laboratories, sporting events, and cultural celebrations.
+            Showcase classrooms, laboratories, sporting events, and verified student or institutional achievements.
           </p>
         </div>
 
@@ -150,16 +150,50 @@ export function GalleryClient({
               ✓ {actionSuccess}
             </span>
           )}
-          <button
-            type="button"
-            onClick={openAddModal}
-            className="btn btn-primary !min-h-10 !text-xs !font-semibold inline-flex items-center gap-2"
-          >
-            <Plus className="size-4" />
-            <span>Add Gallery Photo</span>
-          </button>
+          {activeTab === "photos" && (
+            <button
+              type="button"
+              onClick={openAddModal}
+              className="btn btn-primary !min-h-10 !text-xs !font-semibold inline-flex items-center gap-2"
+            >
+              <Plus className="size-4" />
+              <span>Add Gallery Photo</span>
+            </button>
+          )}
         </div>
       </div>
+
+      {/* Section Switcher Tabs */}
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() => setActiveTab("photos")}
+          className={`inline-flex min-h-10 items-center gap-2 rounded-lg border px-4 py-2 text-xs font-bold transition-colors ${
+            activeTab === "photos"
+              ? "border-brand-700 bg-brand-700 text-white"
+              : "border-line bg-white text-slate-600 hover:bg-slate-50"
+          }`}
+        >
+          <ImageIcon className="size-3.5" aria-hidden="true" />
+          <span>Campus Photos ({mediaList.length})</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("achievements")}
+          className={`inline-flex min-h-10 items-center gap-2 rounded-lg border px-4 py-2 text-xs font-bold transition-colors ${
+            activeTab === "achievements"
+              ? "border-brand-700 bg-brand-700 text-white"
+              : "border-line bg-white text-slate-600 hover:bg-slate-50"
+          }`}
+        >
+          <span>Achievements Showcase ({initialAchievements.length})</span>
+        </button>
+      </div>
+
+      {activeTab === "achievements" ? (
+        <AchievementsManager initialAchievements={initialAchievements} />
+      ) : (
+        <>
 
       {/* Category Pills Filter */}
       <div className="rounded-xl border border-line bg-white p-4 shadow-xs">
@@ -291,6 +325,8 @@ export function GalleryClient({
             </div>
           ))}
         </div>
+      )}
+        </>
       )}
 
       {/* Add Photo Modal */}
