@@ -18,15 +18,15 @@ export function AdmissionFAQ() {
   const [open, setOpen] = React.useState<number | null>(0);
 
   return (
-    <section className="bg-cream py-20 sm:py-24 lg:py-28">
+    <section className="bg-slate-bg py-10 sm:py-12 lg:py-16">
       <div className="shell max-w-4xl">
         <SectionHeading
           align="center"
-          title={<>Questions? We&apos;ve got <span className="font-editorial italic font-medium text-brand-600">answers</span>.</>}
+          title={<>Questions? We&apos;ve got <span className="text-brand-700">answers</span>.</>}
           description="The things parents ask us most often about admissions and campus life."
         />
 
-        <div className="mt-12 space-y-3">
+        <div className="mt-8 space-y-4">
           {faqs.map((faq, i) => {
             const isOpen = open === i;
             return (
@@ -38,15 +38,15 @@ export function AdmissionFAQ() {
                   aria-expanded={isOpen}
                   aria-controls={`faq-answer-${i}`}
                 >
-                  <span className="text-sm font-extrabold text-ink sm:text-base">{faq.q}</span>
-                  <span className={cn("inline-flex size-8 shrink-0 items-center justify-center rounded-full", isOpen ? "rotate-45 bg-brand-600 text-white" : "bg-brand-50 text-brand-700")}>
+                  <span className="text-base sm:text-lg leading-7 font-bold text-ink">{faq.q}</span>
+                  <span className={cn("inline-flex size-8 shrink-0 items-center justify-center rounded-full transition-transform", isOpen ? "rotate-45 bg-brand-700 text-white" : "bg-brand-50 text-brand-700")}>
                     <Plus className="size-4" aria-hidden="true" />
                   </span>
                 </button>
                 <div
                   id={`faq-answer-${i}`}
                   hidden={!isOpen}
-                  className="border-t border-line px-6 py-5 text-sm leading-relaxed text-ink-soft"
+                  className="border-t border-line px-6 py-4 text-base leading-6 text-ink-soft"
                 >
                   {faq.a}
                 </div>

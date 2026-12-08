@@ -44,7 +44,6 @@ export const navLinks = [
     ],
   },
   { label: "Gallery", href: "/gallery" },
-  { label: "Virtual Tour", href: "/virtual-tour" },
   { label: "Contact", href: "/contact" },
 ] as const;
 

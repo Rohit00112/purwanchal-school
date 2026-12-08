@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Camera, Eye } from "lucide-react";
+import { ArrowRight, Camera } from "lucide-react";
 import { images } from "@/config/images";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 
@@ -51,14 +51,14 @@ const galleryHighlights = [
 
 export function GalleryPreview() {
   return (
-    <section className="bg-slate-bg py-20 sm:py-24 lg:py-28 border-b border-line">
+    <section className="bg-slate-bg py-12 sm:py-16 border-b border-line">
       <div className="shell">
         <SectionHeading
           badge="Campus Life in Pictures"
           title="Moments of Learning, Discovery & Community"
           description="A glimpse into daily academic sessions, laboratory work, sports activities, and school grounds at Purwanchal Secondary Boarding School Pathshala College."
           action={
-            <Link href="/gallery" className="btn btn-outline !text-sm">
+            <Link href="/gallery" className="btn btn-outline">
               <Camera className="size-4" aria-hidden="true" />
               View Full Gallery
               <ArrowRight className="size-4" aria-hidden="true" />
@@ -66,7 +66,7 @@ export function GalleryPreview() {
           }
         />
 
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {galleryHighlights.map((item) => (
             <Link
               key={item.title}
@@ -85,18 +85,18 @@ export function GalleryPreview() {
               <div className="absolute inset-0 bg-gradient-to-t from-brand-950/85 via-brand-950/30 to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
 
               {/* Top Category Badge */}
-              <div className="absolute top-3 left-3">
-                <span className="rounded bg-black/60 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+              <div className="absolute top-4 left-4">
+                <span className="rounded bg-black/70 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
                   {item.category}
                 </span>
               </div>
 
               {/* Bottom Caption */}
-              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-                <h3 className="font-serif text-base sm:text-lg font-bold text-white leading-tight">
+              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
+                <h3 className="text-lg leading-7 font-bold text-white">
                   {item.title}
                 </h3>
-                <p className="mt-1 text-xs text-white/80 line-clamp-1">
+                <p className="mt-1 text-sm leading-5 text-white/85 line-clamp-1">
                   {item.caption}
                 </p>
               </div>

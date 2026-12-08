@@ -120,9 +120,9 @@ export function GalleryGrid({ customItems = [] }: { customItems?: GalleryItem[] 
   }, [active, move]);
 
   return (
-    <section id="campus-photos" className="scroll-mt-24 bg-cream py-16 sm:py-20">
+    <section id="campus-photos" className="scroll-mt-24 bg-cream py-12 sm:py-16">
       <div className="shell">
-        <div className="mb-10 flex flex-wrap justify-center gap-2">
+        <div className="mb-8 flex flex-wrap justify-center gap-2">
           {categories.map((cat) => (
             <button
               key={cat}
@@ -130,10 +130,10 @@ export function GalleryGrid({ customItems = [] }: { customItems?: GalleryItem[] 
               onClick={() => setCategory(cat)}
               aria-pressed={category === cat}
               className={cn(
-                "min-h-11 rounded-lg border px-4 py-2 text-sm font-bold",
+                "min-h-12 rounded-lg border px-4 py-2 text-base font-semibold transition-colors",
                 category === cat
-                  ? "border-brand-600 bg-brand-600 text-white"
-                  : "border-line bg-white text-ink-soft"
+                  ? "border-brand-700 bg-brand-700 text-white"
+                  : "border-line bg-white text-ink-soft hover:border-brand-300"
               )}
             >
               {cat}
@@ -141,7 +141,7 @@ export function GalleryGrid({ customItems = [] }: { customItems?: GalleryItem[] 
           ))}
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((item) => (
             <button
               key={item.id}
@@ -168,9 +168,9 @@ export function GalleryGrid({ customItems = [] }: { customItems?: GalleryItem[] 
                   <Expand className="size-4" aria-hidden="true" />
                 </span>
               </span>
-              <span className="flex flex-1 flex-col p-4">
-                <span className="block text-sm font-extrabold text-ink">{item.title}</span>
-                <span className="mt-1 block text-xs text-ink-soft">
+              <span className="flex flex-1 flex-col p-6">
+                <span className="block text-base leading-6 font-bold text-ink">{item.title}</span>
+                <span className="mt-1 block text-sm leading-5 text-ink-soft">
                   {item.caption || "Illustrative photograph"}
                 </span>
               </span>

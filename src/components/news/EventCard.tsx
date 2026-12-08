@@ -28,20 +28,20 @@ export function EventCard({ slug, title, description, location, startDate }: Eve
       </div>
 
       <div className="min-w-0">
-        <h3 className="text-lg font-extrabold leading-snug text-ink">
+        <h3 className="text-xl leading-7 font-bold text-ink">
           <Link href={`/events/${slug}`} className="hover:underline">
             {title}
           </Link>
         </h3>
-        {description && <p className="mt-1.5 text-[0.83rem] leading-relaxed text-ink-soft">{description}</p>}
+        {description && <p className="mt-2 text-base leading-6 text-ink-soft">{description}</p>}
         {location && (
-          <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-ink-soft">
-            <MapPin aria-hidden="true" className="size-3.5 text-brand-700" /> {location}
+          <p className="mt-2 inline-flex items-center gap-2 text-sm leading-5 font-medium text-ink-soft">
+            <MapPin aria-hidden="true" className="size-4 text-brand-700" /> {location}
           </p>
         )}
         <Link
           href={`/events/${slug}`}
-          className="mt-3 inline-flex min-h-11 items-center text-xs font-bold text-brand-700 hover:underline"
+          className="mt-4 inline-flex min-h-11 items-center text-base leading-6 font-semibold text-brand-700 hover:underline"
         >
           View event details
         </Link>

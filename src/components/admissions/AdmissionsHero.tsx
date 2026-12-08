@@ -4,7 +4,7 @@ import { images } from "@/config/images";
 export function AdmissionsHero() {
   return (
     <PageHero
-      title={<>Your place in the <span className="font-editorial italic font-medium text-sun-300">Purwanchal</span> family starts here.</>}
+      title={<>Your place in the <span className="text-sun-300">Purwanchal</span> family starts here.</>}
       description="Nursery to Grade 12, with +2 streams in Management, Science and Hotel Management, plus BBS (TU)."
       image={images.mountains}
       crumbs={[{ label: "Admissions" }]}

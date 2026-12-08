@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Quote, CheckCircle, ShieldCheck } from "lucide-react";
+import { Quote, CheckCircle } from "lucide-react";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { images } from "@/config/images";
 
 export function PrincipalMessage() {
   return (
-    <section className="bg-white py-20 sm:py-24 lg:py-28 border-b border-line">
+    <section className="bg-white py-12 sm:py-16 border-b border-line">
       <div className="shell">
         <SectionHeading
           badge="Leadership Perspective"
@@ -14,7 +14,7 @@ export function PrincipalMessage() {
           description="A message from the school leadership on our continuing dedication to academic discipline, moral character, and student development."
         />
 
-        <div className="mt-12 grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="mt-8 grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Photo / Portrait Block */}
           <div className="lg:col-span-5">
             <div className="relative mx-auto max-w-sm lg:max-w-none">
@@ -28,11 +28,11 @@ export function PrincipalMessage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-950/85 via-transparent to-transparent" />
                 
-                <div className="absolute bottom-5 left-5 right-5 text-white">
-                  <p className="font-serif text-lg font-bold text-sun-300">
+                <div className="absolute bottom-6 left-6 right-6 text-white">
+                  <p className="text-lg leading-7 font-bold text-sun-300">
                     Purwanchal Secondary Boarding School Pathshala College
                   </p>
-                  <p className="text-xs text-white/80 mt-0.5">
+                  <p className="text-sm leading-5 text-white/85 mt-1">
                     School Leadership &amp; Academic Committee · Itahari-20, Tarahara
                   </p>
                 </div>
@@ -46,11 +46,11 @@ export function PrincipalMessage() {
               <Quote className="size-6" aria-hidden="true" />
             </div>
 
-            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-ink leading-snug">
+            <h3 className="text-2xl leading-8 sm:text-[1.75rem] sm:leading-[2.25rem] font-bold text-ink">
               &ldquo;Education is not merely the transmission of facts, but the cultivation of character, curiosity, and civic responsibility.&rdquo;
             </h3>
 
-            <div className="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-ink-soft">
+            <div className="mt-6 space-y-4 text-base leading-6 text-ink-soft">
               <p>
                 When Purwanchal Secondary Boarding School Pathshala College was founded in 1994, our goal was simple yet profound:
                 to establish an educational sanctuary in Tarahara where children from diverse backgrounds could
@@ -70,7 +70,7 @@ export function PrincipalMessage() {
             </div>
 
             {/* Highlights */}
-            <div className="mt-8 grid gap-3 sm:grid-cols-2 border-t border-line pt-6 text-xs text-ink-soft">
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 border-t border-line pt-6 text-sm leading-5 text-ink-soft">
               <div className="flex items-center gap-2">
                 <CheckCircle className="size-4 text-brand-700 shrink-0" aria-hidden="true" />
                 <span>Three continuous terms with structured parent-teacher dialogues</span>

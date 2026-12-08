@@ -40,23 +40,23 @@ export function NewsCard({
       )}
       <div className="flex flex-1 flex-col p-6">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex min-h-7 items-center rounded-md bg-brand-50 px-2.5 text-xs font-bold text-brand-800">
+          <span className="inline-flex min-h-7 items-center rounded-md bg-brand-50 px-2.5 text-sm leading-5 font-semibold text-brand-800">
             {categoryName}
           </span>
           {publishedAt && (
-            <span className="inline-flex min-h-7 items-center gap-1.5 text-xs font-semibold text-ink-soft">
-              <CalendarDays aria-hidden="true" className="size-3.5" />
+            <span className="inline-flex min-h-7 items-center gap-1.5 text-sm leading-5 font-medium text-ink-soft">
+              <CalendarDays aria-hidden="true" className="size-4" />
               {formatDateShort(publishedAt)}
             </span>
           )}
         </div>
-        <h3 className="mt-3 text-lg font-extrabold leading-snug text-ink">
+        <h3 className="mt-4 text-xl leading-7 font-bold text-ink">
           <Link href={`/news/${slug}`} className="hover:underline">
             {title}
           </Link>
         </h3>
-        {excerpt && <p className="mt-2 flex-1 text-[0.83rem] leading-relaxed text-ink-soft">{excerpt}</p>}
-        <Link href={`/news/${slug}`} className="mt-5 inline-flex min-h-11 items-center text-xs font-bold text-brand-700 hover:underline">
+        {excerpt && <p className="mt-2 flex-1 text-base leading-6 text-ink-soft">{excerpt}</p>}
+        <Link href={`/news/${slug}`} className="mt-4 inline-flex min-h-11 items-center text-base leading-6 font-semibold text-brand-700 hover:underline">
           Read notice
         </Link>
       </div>

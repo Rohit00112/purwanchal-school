@@ -30,38 +30,38 @@ export default function ContactPage() {
         crumbs={[{ label: "Contact" }]}
       />
 
-      <div className="shell py-16 sm:py-20">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="shell py-12 sm:py-16">
+        <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h2 className="text-3xl font-extrabold leading-tight text-ink sm:text-4xl">
-              Find us, call us, <span className="font-editorial italic font-medium text-brand-600">drop by</span>.
+            <h2 className="text-[2rem] leading-[2.5rem] sm:text-[2.5rem] sm:leading-[3rem] font-bold tracking-tight text-ink">
+              Find us, call us, <span className="text-brand-700">drop by</span>.
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+            <p className="mt-4 text-base leading-6 text-ink-soft">
               Visitors are welcome during office hours. For meetings with the principal or
               department heads, we recommend calling ahead.
             </p>
 
-            <div className="mt-8 grid gap-3">
+            <div className="mt-6 grid gap-4">
               {details.map(({ icon: Icon, label, value, note, href }) => {
                 const content = (
                   <>
-                    <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
+                    <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
                       <Icon className="size-5" aria-hidden="true" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-[0.65rem] font-extrabold uppercase tracking-[0.16em] text-ink-faint">{label}</span>
-                      <span className="mt-1 block break-words text-sm font-extrabold text-ink">{value}</span>
-                      <span className="mt-0.5 block text-[0.75rem] text-ink-soft">{note}</span>
+                      <span className="block text-sm leading-5 font-semibold uppercase tracking-wide text-ink-soft">{label}</span>
+                      <span className="mt-1 block break-words text-base leading-6 font-bold text-ink">{value}</span>
+                      <span className="mt-1 block text-sm leading-5 text-ink-soft">{note}</span>
                     </span>
                   </>
                 );
 
                 return href ? (
-                  <a key={label} href={href} className="flex min-h-14 items-start gap-4 rounded-lg border border-line bg-white p-5 underline-offset-4 hover:border-brand-600 hover:underline">
+                  <a key={label} href={href} className="flex min-h-14 items-start gap-4 rounded-lg border border-line bg-white p-6 underline-offset-4 hover:border-brand-600 hover:underline">
                     {content}
                   </a>
                 ) : (
-                  <div key={label} className="flex min-h-14 items-start gap-4 rounded-lg border border-line bg-white p-5">
+                  <div key={label} className="flex min-h-14 items-start gap-4 rounded-lg border border-line bg-white p-6">
                     {content}
                   </div>
                 );
@@ -72,31 +72,31 @@ export default function ContactPage() {
               href={siteConfig.facebook}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-brand-700 px-5 py-3 text-sm font-bold text-white hover:bg-brand-800"
+              className="mt-6 btn btn-primary"
             >
               <FacebookIcon className="size-4" aria-hidden="true" /> Official Facebook page
             </a>
           </div>
 
           <div className="space-y-6 lg:col-span-7">
-            <div className="rounded-lg border border-line bg-white p-7 sm:p-10">
-              <h2 className="text-2xl font-extrabold text-ink sm:text-3xl">Write to the office</h2>
-              <p className="mt-2 text-sm text-ink-soft">Fill in the form and our front office will reply promptly.</p>
-              <div className="mt-8"><ContactForm /></div>
+            <div className="rounded-lg border border-line bg-white p-6 sm:p-8">
+              <h2 className="text-2xl leading-8 sm:text-[2rem] sm:leading-[2.5rem] font-bold text-ink">Write to the office</h2>
+              <p className="mt-2 text-base leading-6 text-ink-soft">Fill in the form and our front office will reply promptly.</p>
+              <div className="mt-6"><ContactForm /></div>
             </div>
 
             <div className="overflow-hidden rounded-lg border border-line bg-white">
-              <div className="flex flex-wrap items-center justify-between gap-3 p-5">
-                <p className="inline-flex items-center gap-2 text-sm font-extrabold text-ink">
+              <div className="flex flex-wrap items-center justify-between gap-4 p-6">
+                <p className="inline-flex items-center gap-2 text-base leading-6 font-bold text-ink">
                   <MapPin className="size-4 text-brand-600" aria-hidden="true" /> Our location in Tarahara
                 </p>
                 <a
                   href={`https://www.google.com/maps/search/?api=1&query=${siteConfig.coordinates.lat},${siteConfig.coordinates.lng}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-1.5 text-xs font-extrabold text-brand-700 underline-offset-4 hover:underline"
+                  className="inline-flex min-h-11 items-center gap-2 text-sm leading-5 font-semibold text-brand-700 underline-offset-4 hover:underline"
                 >
-                  <Navigation className="size-3.5" aria-hidden="true" /> Get directions
+                  <Navigation className="size-4" aria-hidden="true" /> Get directions
                 </a>
               </div>
               <div className="aspect-[16/9] w-full border-t border-line bg-cream-deep">
@@ -115,10 +115,10 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-center justify-between gap-5 rounded-lg bg-brand-900 px-7 py-8 sm:flex-row sm:px-10">
+        <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-lg bg-brand-900 p-6 sm:flex-row sm:items-center sm:p-8">
           <div>
-            <h3 className="text-xl font-extrabold text-white">Questions about admission?</h3>
-            <p className="mt-1 text-sm text-white/80">Use the enquiry form to ask about grades, documents or arranging a visit.</p>
+            <h3 className="text-2xl leading-8 font-bold text-white">Questions about admission?</h3>
+            <p className="mt-2 text-base leading-6 text-white/85">Use the enquiry form to ask about grades, documents or arranging a visit.</p>
           </div>
           <Link href="/admissions#inquiry-form" className="btn btn-sun shrink-0">Admission enquiry form</Link>
         </div>

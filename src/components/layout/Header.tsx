@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ChevronDown, Phone, MapPin, Clock, LockKeyhole, Compass } from "lucide-react";
+import { Menu, X, ChevronDown, Phone, MapPin, Clock, LockKeyhole } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/shared/Logo";
@@ -136,29 +136,29 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full">
-      <div className="hidden bg-brand-950 text-white/80 lg:block">
-        <div className="mx-auto flex min-h-11 w-full max-w-[94rem] items-center justify-between gap-4 px-4 text-xs sm:px-6 xl:px-8">
-          <div className="flex flex-wrap items-center gap-5">
-            <span className="inline-flex min-h-11 items-center gap-1.5">
-              <MapPin aria-hidden="true" className="size-3.5 text-sun-300" />
+      <div className="hidden bg-brand-950 text-white/85 lg:block">
+        <div className="mx-auto flex min-h-10 w-full max-w-[96rem] items-center justify-between gap-4 px-4 text-sm leading-5 sm:px-6 xl:px-8">
+          <div className="flex flex-wrap items-center gap-6">
+            <span className="inline-flex min-h-10 items-center gap-2">
+              <MapPin aria-hidden="true" className="size-4 text-sun-300" />
               {siteConfig.address}
             </span>
-            <a href={`tel:${siteConfig.phone}`} className="inline-flex min-h-11 items-center gap-1.5 transition-colors hover:text-sun-300">
-              <Phone aria-hidden="true" className="size-3.5 text-sun-300" />
+            <a href={`tel:${siteConfig.phone}`} className="inline-flex min-h-10 items-center gap-2 transition-colors hover:text-sun-300">
+              <Phone aria-hidden="true" className="size-4 text-sun-300" />
               {siteConfig.phone}
             </a>
-            <span className="inline-flex min-h-11 items-center gap-1.5">
-              <Clock aria-hidden="true" className="size-3.5 text-sun-300" />
+            <span className="inline-flex min-h-10 items-center gap-2">
+              <Clock aria-hidden="true" className="size-4 text-sun-300" />
               {siteConfig.officeHours.days}, {siteConfig.officeHours.start} to {siteConfig.officeHours.end}
             </span>
           </div>
-          <div className="flex shrink-0 items-center gap-5">
-            <Link href="/admissions" className="inline-flex min-h-11 items-center font-semibold text-sun-300 hover:underline">
-              Admissions and enquiries
+          <div className="flex shrink-0 items-center gap-6">
+            <Link href="/admissions" className="inline-flex min-h-10 items-center font-semibold text-sun-300 hover:underline">
+              Admissions &amp; Enquiries
             </Link>
-            <Link href="/admin/login" className="inline-flex min-h-11 items-center gap-1.5 transition-colors hover:text-sun-300">
-              <LockKeyhole aria-hidden="true" className="size-3.5 text-sun-300" />
-              Staff login
+            <Link href="/admin/login" className="inline-flex min-h-10 items-center gap-2 transition-colors hover:text-sun-300">
+              <LockKeyhole aria-hidden="true" className="size-4 text-sun-300" />
+              Staff Login
             </Link>
           </div>
         </div>
@@ -166,15 +166,15 @@ export function Header() {
 
       <div
         className={cn(
-          "transition-all duration-300",
-          scrolled ? "border-b border-line bg-white/95 backdrop-blur-md shadow-xs" : "border-b border-transparent bg-white"
+          "transition-all duration-200",
+          scrolled ? "border-b border-line bg-white/95 backdrop-blur-md shadow-xs" : "border-b border-line/70 bg-white"
         )}
       >
-        <div className="mx-auto flex min-h-[72px] w-full max-w-[94rem] items-center justify-between gap-3 px-4 py-1.5 sm:px-6 xl:px-8">
-          <Logo size="sm" className="shrink-0 max-w-[235px] 2xl:max-w-none" />
+        <div className="mx-auto flex min-h-[80px] w-full max-w-[96rem] items-center justify-between gap-4 px-4 py-2 sm:px-6 xl:px-8">
+          <Logo size="sm" className="shrink-0 max-w-[232px] 2xl:max-w-[260px]" />
 
           <nav
-            className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex 2xl:gap-1"
+            className="hidden min-w-0 flex-1 items-center justify-center gap-1 xl:flex 2xl:gap-2"
             aria-label="Main navigation"
           >
             {NAV_ITEMS.map((item) => {
@@ -199,21 +199,21 @@ export function Header() {
                       aria-haspopup="true"
                       aria-controls={panelId}
                       className={cn(
-                        "inline-flex h-11 items-center gap-1 whitespace-nowrap px-2 2xl:px-2.5 text-[0.78rem] 2xl:text-[0.82rem] font-semibold transition-colors",
-                        active ? "text-brand-700 font-bold border-b-2 border-brand-700" : "text-slate-700 hover:text-brand-700"
+                        "inline-flex h-12 items-center gap-1 whitespace-nowrap px-2.5 2xl:px-3 text-base leading-6 font-medium transition-colors",
+                        active ? "text-brand-700 font-semibold border-b-2 border-brand-700" : "text-slate-700 hover:text-brand-700"
                       )}
                     >
                       {item.label}
                       <ChevronDown
                         aria-hidden="true"
-                        className={cn("size-3.5 transition-transform", openDropdown === item.label && "rotate-180")}
+                        className={cn("size-4 transition-transform", openDropdown === item.label && "rotate-180")}
                       />
                     </button>
 
                     <div
                       id={panelId}
                       className={cn(
-                        "absolute left-0 top-full w-[20rem] pt-2 transition-all duration-200 ease-out z-50",
+                        "absolute left-0 top-full w-[22rem] pt-2 transition-all duration-200 ease-out z-50",
                         openDropdown === item.label
                           ? "opacity-100 translate-y-0 pointer-events-auto"
                           : "opacity-0 -translate-y-1 pointer-events-none"
@@ -225,11 +225,11 @@ export function Header() {
                             key={child.label}
                             href={child.href}
                             onClick={() => setOpenDropdown(null)}
-                            className="flex min-h-11 items-start rounded-lg px-3 py-2 transition-colors hover:bg-brand-50/80 group"
+                            className="flex min-h-12 items-start rounded-lg px-4 py-3 transition-colors hover:bg-brand-50/80 group"
                           >
                             <span>
-                              <span className="block text-[0.82rem] font-bold text-ink group-hover:text-brand-700 transition-colors">{child.label}</span>
-                              <span className="mt-0.5 block text-xs leading-snug text-ink-soft">{child.desc}</span>
+                              <span className="block text-base leading-6 font-semibold text-ink group-hover:text-brand-700 transition-colors">{child.label}</span>
+                              <span className="mt-1 block text-sm leading-5 text-ink-soft">{child.desc}</span>
                             </span>
                           </Link>
                         ))}
@@ -244,8 +244,8 @@ export function Header() {
                   key={item.label}
                   href={item.href}
                   className={cn(
-                    "inline-flex h-11 shrink-0 items-center whitespace-nowrap px-2 2xl:px-2.5 text-[0.78rem] 2xl:text-[0.82rem] font-semibold transition-colors",
-                    active ? "text-brand-700 font-bold border-b-2 border-brand-700" : "text-slate-700 hover:text-brand-700"
+                    "inline-flex h-12 shrink-0 items-center whitespace-nowrap px-2.5 2xl:px-3 text-base leading-6 font-medium transition-colors",
+                    active ? "text-brand-700 font-semibold border-b-2 border-brand-700" : "text-slate-700 hover:text-brand-700"
                   )}
                 >
                   {item.label}
@@ -254,22 +254,10 @@ export function Header() {
             })}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-2">
-            <Link
-              href="/virtual-tour"
-              className={cn(
-                "hidden xl:inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 2xl:px-3.5 text-xs font-bold transition-all",
-                pathname.startsWith("/virtual-tour")
-                  ? "border-sun-500 bg-sun-300 text-brand-950 shadow-xs"
-                  : "border-sun-400 bg-sun-100 text-brand-950 hover:bg-sun-200"
-              )}
-            >
-              <Compass className="size-3.5 shrink-0 text-brand-800" aria-hidden="true" />
-              <span>Virtual Tour</span>
-            </Link>
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <Link
               href="/admissions"
-              className="btn btn-primary hidden xl:inline-flex whitespace-nowrap !min-h-10 !px-3.5 2xl:!px-5 !text-xs !font-bold shadow-xs hover:bg-brand-800"
+              className="btn btn-primary hidden md:inline-flex whitespace-nowrap !min-h-12 !px-4 2xl:!px-6 !text-base !font-semibold shadow-xs hover:bg-brand-800"
             >
               Apply for Admission
             </Link>
@@ -277,12 +265,13 @@ export function Header() {
               ref={toggleRef}
               type="button"
               onClick={() => (mobileOpen ? setMobileOpen(false) : openMobile())}
-              className="inline-flex xl:hidden size-11 items-center justify-center rounded-lg border border-line bg-white text-brand-900 hover:bg-slate-50"
-              aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+              className="inline-flex xl:hidden min-h-12 items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 text-base font-semibold text-brand-900 hover:bg-slate-50"
+              aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
             >
-              {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+              {mobileOpen ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
+              <span>{mobileOpen ? "Close" : "Menu"}</span>
             </button>
           </div>
         </div>
@@ -300,42 +289,42 @@ export function Header() {
           <div
             ref={drawerRef}
             id="mobile-navigation"
-            className="absolute inset-x-0 top-[72px] bottom-0 z-10 overflow-y-auto rounded-t-lg bg-cream px-5 pb-10 pt-6 sm:px-8"
+            className="absolute inset-x-0 top-[80px] bottom-0 z-10 overflow-y-auto rounded-t-lg bg-cream px-4 pb-10 pt-6 sm:px-6"
           >
-            <div className="mb-5 flex items-center justify-between">
-              <span className="text-sm font-bold text-brand-800">School menu</span>
+            <div className="mb-6 flex items-center justify-between">
+              <span className="text-base font-bold text-brand-800">School menu</span>
               <button
                 ref={closeRef}
                 type="button"
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex size-11 items-center justify-center rounded-lg border border-line bg-white"
+                className="inline-flex size-12 items-center justify-center rounded-lg border border-line bg-white text-ink"
                 aria-label="Close navigation"
               >
-                <X className="size-4" />
+                <X className="size-5" aria-hidden="true" />
               </button>
             </div>
 
-            <nav className="grid gap-1" aria-label="Mobile navigation">
+            <nav className="grid gap-2" aria-label="Mobile navigation">
               {NAV_ITEMS.map((item) => (
-                <div key={item.label} className="border-b border-line py-1">
+                <div key={item.label} className="border-b border-line py-2">
                   <Link
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
                     className={cn(
-                      "flex min-h-11 items-center rounded-lg px-2 text-base font-bold",
+                      "flex min-h-12 items-center rounded-lg px-2 text-base leading-6 font-semibold",
                       isActive(item.href) ? "text-brand-700" : "text-ink"
                     )}
                   >
                     {item.label}
                   </Link>
                   {"children" in item && item.children && (
-                    <div className="flex flex-wrap gap-2 pb-3 pl-2">
+                    <div className="flex flex-wrap gap-2 pb-2 pl-2 pt-1">
                       {item.children.map((child) => (
                         <Link
                           key={child.label}
                           href={child.href}
                           onClick={() => setMobileOpen(false)}
-                          className="inline-flex min-h-11 items-center rounded-lg bg-cream-deep px-3 py-2 text-xs font-semibold text-ink-soft"
+                          className="inline-flex min-h-11 items-center rounded-lg bg-cream-deep px-4 py-2 text-sm leading-5 font-medium text-ink-soft hover:text-brand-700"
                         >
                           {child.label}
                         </Link>
@@ -346,25 +335,15 @@ export function Header() {
               ))}
             </nav>
 
-            <div className="mt-8 space-y-3">
-              <div className="grid gap-2.5 sm:grid-cols-2">
-                <Link
-                  href="/virtual-tour"
-                  onClick={() => setMobileOpen(false)}
-                  className="btn border border-sun-400 bg-sun-100 text-brand-950 hover:bg-sun-200 w-full"
-                >
-                  <Compass className="size-4 text-brand-800" aria-hidden="true" />
-                  <span>Virtual Tour</span>
-                </Link>
-                <Link href="/admissions" onClick={() => setMobileOpen(false)} className="btn btn-primary w-full">
-                  Apply for Admission
-                </Link>
-              </div>
-              <div className="rounded-lg bg-brand-950 p-4 text-sm text-white/80">
+            <div className="mt-6 space-y-4">
+              <Link href="/admissions" onClick={() => setMobileOpen(false)} className="btn btn-primary w-full">
+                Apply for Admission
+              </Link>
+              <div className="rounded-lg bg-brand-950 p-6 text-base leading-6 text-white/85">
                 <p className="flex items-center gap-2 font-semibold text-white">
                   <Phone aria-hidden="true" className="size-4 text-sun-300" /> {siteConfig.phone}
                 </p>
-                <p className="mt-2 flex items-start gap-2 text-xs">
+                <p className="mt-2 flex items-start gap-2 text-sm leading-5">
                   <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-sun-300" /> {siteConfig.address}
                 </p>
               </div>

@@ -48,15 +48,15 @@ const levels = [
 
 export function ProgramLevelsList() {
   return (
-    <section className="bg-slate-bg py-20 sm:py-24 lg:py-28 border-b border-line">
+    <section className="bg-slate-bg py-12 sm:py-16 border-b border-line">
       <div className="shell">
         <SectionHeading
           badge="Academic Progression"
-          title={<>Every Stage, <span className="font-serif italic text-brand-700">Thoughtfully Designed</span>.</>}
+          title={<>Every Stage, <span className="text-brand-700">Thoughtfully Designed</span>.</>}
           description="A progressive learning structure from Nursery to Grade 10, preparing students for competitive higher education."
         />
 
-        <div className="mt-14 space-y-8">
+        <div className="mt-8 space-y-6">
           {levels.map((level, i) => {
             const reversed = i % 2 === 1;
             return (
@@ -73,25 +73,25 @@ export function ProgramLevelsList() {
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     className="object-cover object-center transition-transform duration-500 hover:scale-105"
                   />
-                  <span className="absolute left-4 top-4 rounded-md bg-brand-900/90 px-3 py-1 text-xs font-bold uppercase tracking-wider text-sun-300 backdrop-blur-xs">
+                  <span className="absolute left-4 top-4 rounded-md bg-brand-900/90 px-3 py-1 text-sm leading-5 font-semibold uppercase tracking-wide text-sun-300 backdrop-blur-xs">
                     {level.tag}
                   </span>
                 </div>
 
-                <div className={`flex flex-col justify-center p-7 sm:p-9 lg:col-span-7 ${reversed ? "lg:order-1" : ""}`}>
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-brand-700">
+                <div className={`flex flex-col justify-center p-6 sm:p-8 lg:col-span-7 ${reversed ? "lg:order-1" : ""}`}>
+                  <span className="text-sm leading-5 font-semibold uppercase tracking-wide text-brand-700">
                     {level.grades}
                   </span>
-                  <h3 className="mt-2 font-serif text-2xl font-bold text-ink sm:text-3xl">
+                  <h3 className="mt-2 text-2xl leading-8 sm:text-[1.75rem] sm:leading-[2.25rem] font-bold text-ink">
                     {level.title}
                   </h3>
-                  <p className="mt-3 text-sm sm:text-base leading-relaxed text-ink-soft">
+                  <p className="mt-3 text-base leading-6 text-ink-soft">
                     {level.text}
                   </p>
-                  <ul className="mt-6 space-y-2.5 text-xs sm:text-sm text-ink-soft">
+                  <ul className="mt-6 space-y-2 text-base leading-6 text-ink-soft">
                     {level.points.map((point) => (
-                      <li key={point} className="flex items-start gap-2.5">
-                        <Check className="size-4 text-brand-600 shrink-0 mt-0.5" aria-hidden="true" />
+                      <li key={point} className="flex items-start gap-2">
+                        <Check className="size-4 text-brand-600 shrink-0 mt-1" aria-hidden="true" />
                         <span>{point}</span>
                       </li>
                     ))}

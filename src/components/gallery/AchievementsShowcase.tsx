@@ -230,7 +230,7 @@ export function AchievementsShowcase({
   return (
     <section
       id="achievements"
-      className="scroll-mt-24 border-t border-b border-line bg-slate-bg py-16 sm:py-20 lg:py-24"
+      className="scroll-mt-24 border-t border-b border-line bg-slate-bg py-12 sm:py-16"
     >
       <div className="shell">
         <SectionHeading
@@ -238,7 +238,7 @@ export function AchievementsShowcase({
           title={
             <>
               Achievements &amp;{" "}
-              <span className="font-editorial italic font-medium text-brand-600">
+              <span className="text-brand-700">
                 Milestones
               </span>
               .
@@ -261,7 +261,7 @@ export function AchievementsShowcase({
                 onClick={() => setSelectedCategory(cat)}
                 aria-pressed={activeCategory === cat}
                 className={cn(
-                  "min-h-11 rounded-lg border px-4 py-2 text-sm font-bold transition-colors",
+                  "min-h-12 rounded-lg border px-4 py-2 text-base font-semibold transition-colors",
                   activeCategory === cat
                     ? "border-brand-700 bg-brand-700 text-white"
                     : "border-line bg-white text-ink-soft hover:border-brand-300"
@@ -332,12 +332,12 @@ export function AchievementsShowcase({
                     )}
                   </div>
 
-                  <h3 className="mt-3 font-serif text-lg font-bold leading-snug text-ink">
+                  <h3 className="mt-3 text-xl leading-7 font-bold text-ink">
                     {item.title}
                   </h3>
 
                   {item.description && (
-                    <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                    <p className="mt-2 text-base leading-6 text-ink-soft">
                       {item.description}
                     </p>
                   )}
@@ -348,7 +348,7 @@ export function AchievementsShowcase({
         </div>
 
         {!usingLiveRecords && (
-          <p className="mt-6 text-xs text-ink-faint">
+          <p className="mt-6 text-sm leading-5 text-ink-soft">
             Note: Representative institutional milestones are displayed above. Specific award citations and student honors published through the school office will appear here automatically.
           </p>
         )}

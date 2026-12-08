@@ -29,16 +29,16 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "flex flex-col gap-5 md:flex-row md:items-end md:justify-between",
+        "flex flex-col gap-4 md:flex-row md:items-end md:justify-between",
         centered && "md:flex-col md:items-center md:text-center",
         className
       )}
     >
-      <Reveal className={cn("max-w-2xl", centered && "mx-auto")}>
+      <Reveal className={cn("max-w-3xl", centered && "mx-auto")}>
         {badge && (
           <p
             className={cn(
-              "mb-2 text-xs font-bold uppercase tracking-wider",
+              "mb-2 text-sm font-semibold uppercase tracking-wide",
               light ? "text-sun-300" : "text-brand-700"
             )}
           >
@@ -47,7 +47,7 @@ export function SectionHeading({
         )}
         <h2
           className={cn(
-            "font-serif text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-tight",
+            "text-[2rem] leading-[2.5rem] sm:text-[2.5rem] sm:leading-[3rem] font-bold tracking-tight",
             light ? "text-white" : "text-ink"
           )}
         >
@@ -56,8 +56,8 @@ export function SectionHeading({
         {description && (
           <p
             className={cn(
-              "mt-3 text-sm sm:text-base leading-relaxed",
-              light ? "text-white/80" : "text-slate-600"
+              "mt-4 text-base leading-6",
+              light ? "text-white/85" : "text-slate-600"
             )}
           >
             {description}

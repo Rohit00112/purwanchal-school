@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Laptop, Trophy, Users, CheckCircle } from "lucide-react";
+import { ArrowRight, BookOpen, Laptop, Trophy, Users } from "lucide-react";
 import { images } from "@/config/images";
-import { siteConfig } from "@/config/site";
 import { Reveal, StaggerContainer, StaggerItem } from "@/components/shared/Reveal";
 
 const pillars = [
@@ -30,9 +29,9 @@ const pillars = [
 
 export function SchoolIntro() {
   return (
-    <section className="bg-slate-bg py-16 sm:py-20 lg:py-24 border-b border-line overflow-hidden">
+    <section className="bg-slate-bg py-12 sm:py-16 border-b border-line overflow-hidden">
       <div className="shell">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
           
           {/* Left: Authentic Classroom Image with Clean Frame */}
           <Reveal className="lg:col-span-5" delay={0.1} y={15}>
@@ -47,10 +46,10 @@ export function SchoolIntro() {
                 />
               </div>
               <div className="border-t border-line bg-white p-4">
-                <p className="font-serif text-sm font-bold text-ink">
+                <p className="text-base leading-6 font-bold text-ink">
                   Interactive Learning Environment
                 </p>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-sm leading-5 text-ink-soft mt-1">
                   Small class sizes with dedicated teacher supervision from Nursery through Grade 12
                 </p>
               </div>
@@ -59,44 +58,44 @@ export function SchoolIntro() {
 
           {/* Right: Narrative & Four Pillars */}
           <Reveal className="lg:col-span-7" delay={0.2} y={15}>
-            <p className="text-xs font-bold uppercase tracking-wider text-brand-700">
+            <p className="text-sm leading-5 font-semibold uppercase tracking-wide text-brand-700">
               Institutional Profile
             </p>
 
-            <h2 className="mt-2.5 font-serif text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-ink leading-tight">
+            <h2 className="mt-2 text-[2rem] leading-[2.5rem] sm:text-[2.5rem] sm:leading-[3rem] font-bold tracking-tight text-ink">
               Nurturing Character, Intellect and Resilience in Every Student.
             </h2>
 
-            <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-600">
+            <p className="mt-4 text-base leading-6 text-ink-soft">
               Purwanchal Secondary Boarding School Pathshala College is an established educational institution in Itahari-20,
               Tarahara, Sunsari. Founded in 1994 AD, the school has spent three decades nurturing disciplined,
               capable, and values-driven young minds who excel academically and contribute meaningfully to society.
             </p>
 
-            <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-slate-600">
+            <p className="mt-4 text-base leading-6 text-ink-soft">
               From the formative early childhood years to competitive Secondary Education Examinations (SEE) and
               specialized Higher Secondary (+2) education, we balance academic rigor with moral guidance,
               hands-on science and computer laboratory work, and supportive student mentorship.
             </p>
 
             {/* Four Pillars with Staggered Entrance */}
-            <StaggerContainer className="mt-7 grid gap-4 sm:grid-cols-2" staggerDelay={0.08}>
+            <StaggerContainer className="mt-6 grid gap-4 sm:grid-cols-2" staggerDelay={0.08}>
               {pillars.map((item) => {
                 const Icon = item.icon;
                 return (
                   <StaggerItem
                     key={item.title}
-                    className="card-interactive rounded-lg border border-line bg-white p-4 hover:border-brand-300"
+                    className="card-interactive rounded-lg border border-line bg-white p-6 hover:border-brand-300"
                   >
-                    <div className="flex items-center gap-2.5">
-                      <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-brand-50 text-brand-700">
-                        <Icon className="size-4" aria-hidden="true" />
+                    <div className="flex items-center gap-3">
+                      <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
+                        <Icon className="size-5" aria-hidden="true" />
                       </div>
-                      <h3 className="font-serif text-sm font-bold text-ink">
+                      <h3 className="text-base leading-6 font-bold text-ink">
                         {item.title}
                       </h3>
                     </div>
-                    <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                    <p className="mt-2 text-base leading-6 text-ink-soft">
                       {item.description}
                     </p>
                   </StaggerItem>
@@ -107,14 +106,14 @@ export function SchoolIntro() {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href="/about"
-                className="btn btn-primary group !px-5 !py-3 !text-xs sm:!text-sm !font-bold"
+                className="btn btn-primary group"
               >
-                Learn More About Our School
+                About Our School
                 <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
               </Link>
               <Link
                 href="/contact"
-                className="btn btn-outline !px-5 !py-3 !text-xs sm:!text-sm !font-semibold"
+                className="btn btn-outline"
               >
                 Schedule a Campus Visit
               </Link>

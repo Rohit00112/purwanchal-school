@@ -62,13 +62,33 @@
   --color-error-soft: #FEF2F2;
   --color-error-border: #FECACA;
 
-  /* Typography */
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-editorial: var(--font-fraunces), Georgia, "Times New Roman", serif;
-  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  /* Typography: Inter unified with 8-point modular typescale */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-editorial: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* 8-point typescale tokens */
+  --text-caption: 0.875rem;       /* 14px */
+  --text-body: 1rem;              /* 16px */
+  --text-lead: 1.25rem;           /* 20px */
+  --text-heading-sm: 1.5rem;      /* 24px */
+  --text-heading-md: 2rem;        /* 32px */
+  --text-heading-lg: 2.5rem;      /* 40px */
+  --text-display-md: 3rem;        /* 48px */
+  --text-display-lg: 3.5rem;      /* 56px */
+
+  /* 8-point spacing scale */
+  --space-1: 0.5rem;              /* 8px */
+  --space-2: 1rem;                /* 16px */
+  --space-3: 1.5rem;              /* 24px */
+  --space-4: 2rem;                /* 32px */
+  --space-5: 2.5rem;              /* 40px */
+  --space-6: 3rem;                /* 48px */
+  --space-8: 4rem;                /* 64px */
+  --space-10: 5rem;               /* 80px */
 
   --radius-card: 0.75rem;
   --shadow-soft: 0 4px 20px -6px rgba(46, 49, 145, 0.12);
@@ -82,20 +102,23 @@
 
 html {
   scroll-behavior: smooth;
+  font-size: 16px;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-serif);
-  font-feature-settings: "kern" 1, "liga" 1;
+  font-family: var(--font-heading);
+  font-feature-settings: "kern" 1, "liga" 1, "cv02" 1, "cv03" 1, "cv04" 1, "cv11" 1;
 }
 
 /* Accessibility: interaction affordance per R-39 */
@@ -163,17 +186,17 @@ textarea:disabled {
     width: 100%;
     max-width: 80rem;
     margin-inline: auto;
-    padding-inline: 1.25rem;
+    padding-inline: 1rem;
   }
 
   @media (min-width: 640px) {
     .shell {
-      padding-inline: 1.75rem;
+      padding-inline: 1.5rem;
     }
   }
   @media (min-width: 1024px) {
     .shell {
-      padding-inline: 2.5rem;
+      padding-inline: 2rem;
     }
   }
 
@@ -182,12 +205,12 @@ textarea:disabled {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 2.75rem;
-    padding: 0.7rem 1.3rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
     border-radius: 0.5rem;
-    font-weight: 700;
-    font-size: 0.875rem;
-    line-height: 1.1;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.25;
     transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     white-space: nowrap;
     will-change: transform, box-shadow;
@@ -209,11 +232,12 @@ textarea:disabled {
   }
 
   .btn-sun {
-    background: #C99726;
-    color: #FFFFFF;
+    background: #F3C867;
+    color: #0E1138;
   }
   .btn-sun:hover {
-    background: #B3831B;
+    background: #C99726;
+    color: #0E1138;
   }
 
   .btn-outline {

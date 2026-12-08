@@ -31,22 +31,22 @@ const beliefs = [
 
 export function VisionMission() {
   return (
-    <section id="vision" className="scroll-mt-24 bg-white py-20 sm:py-24 lg:py-28">
+    <section id="vision" className="scroll-mt-24 bg-white py-12 sm:py-16">
       <div className="shell">
         <SectionHeading
-          title={<>What we believe, <span className="font-editorial italic font-medium text-brand-600">what we build</span>.</>}
+          title={<>What we believe, <span className="text-brand-700">what we build</span>.</>}
           description="A clear vision and a practical mission guide the work of the school."
         />
 
-        <div className="mt-12 grid gap-5 lg:grid-cols-2">
+        <div className="mt-8 grid gap-6 lg:grid-cols-2">
           {beliefs.map((item) => (
-            <div key={item.label} className={`h-full rounded-lg p-8 sm:p-10 ${item.card}`}>
-              <span className={`inline-flex size-11 items-center justify-center rounded-lg ${item.iconStyle}`}>
+            <div key={item.label} className={`h-full rounded-lg p-6 sm:p-8 ${item.card}`}>
+              <span className={`inline-flex size-12 items-center justify-center rounded-lg ${item.iconStyle}`}>
                 <item.icon className="size-5" aria-hidden="true" />
               </span>
-              <p className={`mt-6 text-[0.68rem] font-extrabold uppercase tracking-[0.18em] ${item.body}`}>{item.label}</p>
-              <h3 className="mt-2 max-w-lg text-2xl font-extrabold leading-snug sm:text-[1.7rem]">{item.title}</h3>
-              <p className={`mt-4 max-w-xl text-sm leading-relaxed ${item.body}`}>{item.text}</p>
+              <p className={`mt-6 text-sm leading-5 font-semibold uppercase tracking-wide ${item.body}`}>{item.label}</p>
+              <h3 className="mt-2 max-w-lg text-2xl leading-8 sm:text-[1.75rem] sm:leading-[2.25rem] font-bold">{item.title}</h3>
+              <p className={`mt-4 max-w-xl text-base leading-6 ${item.body}`}>{item.text}</p>
             </div>
           ))}
         </div>
@@ -57,8 +57,8 @@ export function VisionMission() {
               <span className="inline-flex size-10 items-center justify-center rounded-lg bg-brand-100 text-brand-700">
                 <Icon className="size-5" aria-hidden="true" />
               </span>
-              <h4 className="mt-4 text-sm font-extrabold text-ink">{title}</h4>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{text}</p>
+              <h4 className="mt-4 text-lg leading-7 font-bold text-ink">{title}</h4>
+              <p className="mt-2 text-base leading-6 text-ink-soft">{text}</p>
             </div>
           ))}
         </div>

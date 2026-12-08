@@ -82,14 +82,14 @@ const ALL_FACILITIES = [
 
 export function FacilityDetailGrid() {
   return (
-    <section className="bg-white py-20 sm:py-24 lg:py-28">
+    <section className="bg-white py-12 sm:py-16">
       <div className="shell">
         <SectionHeading
-          title={<>Everything a growing mind <span className="font-editorial italic font-medium text-brand-600">needs</span>.</>}
+          title={<>Everything a growing mind <span className="text-brand-700">needs</span>.</>}
           description="General information about campus facilities. Contact the school for current details."
         />
 
-        <div className="mt-14 space-y-6">
+        <div className="mt-8 space-y-6">
           {ALL_FACILITIES.map((facility, idx) => {
             const Icon = facility.icon;
             const reversed = idx % 2 === 1;
@@ -107,23 +107,23 @@ export function FacilityDetailGrid() {
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     className="img-cover object-center"
                   />
-                  <span className="absolute left-5 top-5 rounded bg-white/95 px-3 py-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-brand-700">
+                  <span className="absolute left-4 top-4 rounded bg-white/95 px-3 py-1 text-sm leading-5 font-semibold uppercase tracking-wide text-brand-700">
                     {facility.category}
                   </span>
-                  <span className="absolute bottom-4 left-5 rounded bg-white/95 px-2 py-1 text-[0.65rem] font-semibold text-ink">
+                  <span className="absolute bottom-4 left-4 rounded bg-white/95 px-2.5 py-1 text-xs font-semibold text-ink">
                     Illustrative photograph
                   </span>
                 </div>
 
-                <div className={`p-7 sm:p-9 lg:col-span-7 ${reversed ? "lg:order-1" : ""}`}>
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-brand-100 text-brand-700">
+                <div className={`p-6 sm:p-8 lg:col-span-7 ${reversed ? "lg:order-1" : ""}`}>
+                  <div className="flex items-center gap-4">
+                    <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-lg bg-brand-100 text-brand-700">
                       <Icon className="size-5" aria-hidden="true" />
                     </span>
-                    <h3 className="text-xl font-extrabold text-ink sm:text-2xl">{facility.title}</h3>
+                    <h3 className="text-2xl leading-8 font-bold text-ink">{facility.title}</h3>
                   </div>
-                  <p className="mt-4 text-sm leading-relaxed text-ink-soft">{facility.description}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-soft">{facility.detail}</p>
+                  <p className="mt-4 text-base leading-6 text-ink-soft">{facility.description}</p>
+                  <p className="mt-3 text-base leading-6 text-ink-soft">{facility.detail}</p>
                 </div>
               </div>
             );
